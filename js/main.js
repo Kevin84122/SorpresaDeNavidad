@@ -161,7 +161,9 @@ document.querySelector(".reader").append(captions);
 const captionLine = captions.querySelector(".song-line");
 let cues = [], shownCue = null;
 let captionState = "hidden";
-fetch("assets/music/subtitles.json?v=2.12")
+fetch("assets/music/subtitles.json?v=2.13", {
+    cache: "no-store"
+})
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => { cues = data.filter(c => Number.isFinite(c.start) && Number.isFinite(c.end) && c.end > c.start && typeof c.text === "string").sort((a,b)=>a.start-b.start); syncCaptions(); })
   .catch(e => console.warn("Subtítulos no disponibles:", e));
