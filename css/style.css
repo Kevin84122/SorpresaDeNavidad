@@ -86,6 +86,18 @@
 .memory-video::before,.memory-video::after{content:"";position:absolute;z-index:2;width:17px;height:17px;background:linear-gradient(135deg,#fce4a4,#b48039);clip-path:polygon(0 0,100% 0,0 100%);top:-2px;left:-2px;pointer-events:none}
 .memory-video::after{top:auto;left:auto;bottom:-2px;right:-2px;transform:rotate(180deg)}
 @media(max-width:600px){.page.video-page{padding:18px 12px;gap:9px}.memory-video{width:min(100%,210px,calc(39vh * 9 / 16 + 16px));padding:5px}}
-#pageText {
-    white-space: pre-line;
-}
+
+/* V2.18 — párrafos y collage de tres fotografías originales */
+.page p { white-space: pre-line; }
+.page.trio-page { gap: 16px; padding: 30px 24px 24px; }
+.trio-page h2 { max-width: 100%; }
+.memory-gallery.memory-trio { grid-template-columns:repeat(3,minmax(0,1fr)); gap: 8px; max-width: 490px; padding: 20px 6px 15px; align-items:center; }
+.memory-trio .memory-photo { padding: 6px 6px 10px; border-radius: 3px; transform:rotate(-6deg); }
+.memory-trio .memory-photo:nth-child(2) { transform:translateY(8px) rotate(4deg); z-index:2; }
+.memory-trio .memory-photo:nth-child(3) { transform:rotate(7deg); }
+.memory-trio .memory-photo img { height:auto; aspect-ratio:9/16; object-fit:contain; background:#f4e2bf; }
+.memory-trio .memory-photo::before { width:42%; height:22px; top:-11px; left:29%; clip-path:none; background:#dfc091e8; transform:rotate(-5deg); z-index:3; box-shadow:0 2px 3px #57301822; content:"♡"; color:#792c36; text-align:center; font-size:17px; line-height:22px; }
+.memory-trio .memory-photo:nth-child(2)::before { content:""; background:repeating-linear-gradient(90deg,#9e414c88 0 6px,#f3d9baaa 6px 12px),repeating-linear-gradient(0deg,#9e414c88 0 6px,#f3d9baaa 6px 12px); }
+.memory-trio .memory-photo::after { display:none; }
+.trio-page .page-heart { color:#852d39; font-size:26px; }
+@media(max-width:600px){.page.trio-page{padding:24px 13px 18px;gap:13px}.memory-gallery.memory-trio{gap:5px;padding:15px 4px 12px}.memory-trio .memory-photo{padding:4px 4px 7px}.memory-trio .memory-photo::before{height:17px;top:-8px;line-height:17px;font-size:13px}}
