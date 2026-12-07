@@ -115,3 +115,15 @@
 .details-media .memory-video::after,.details-media .memory-photo::after{display:none}
 .details-page .page-heart{color:#852d39;font-size:26px}
 @media(max-width:600px){.page.details-page{padding:22px 12px 18px;gap:12px}.details-media{gap:8px;padding:15px 2px 8px}.details-media .memory-video,.details-media .memory-photo{padding:4px 4px 7px}.details-media .memory-video::before,.details-media .memory-photo::before{height:17px;top:-8px;line-height:17px;font-size:13px}}
+
+/* V2.21 — diario de viajes, dos fotos y un video. */
+.page.travel-page{gap:16px}
+.details-media.travel-media{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px;max-width:460px;padding:17px 6px 12px;align-items:center}
+.travel-media>.memory-photo:first-child{grid-column:1/-1;width:min(100%,290px);justify-self:center;transform:rotate(-2deg);padding-bottom:20px}
+.travel-media>.memory-photo:first-child img{aspect-ratio:3/4;max-height:290px;object-fit:contain;background:#f3dfb7}
+.travel-media>.memory-photo:nth-child(2){transform:rotate(-5deg)}
+.travel-media>.memory-video{transform:rotate(4deg)}
+.travel-media>.memory-photo:nth-child(2) img,.travel-media>.memory-video video,.travel-media>.memory-video .video-poster{aspect-ratio:9/16;object-fit:contain;background:#382321}
+.travel-media>.memory-photo:first-child::before{content:"♡";background:#dfc091ed}
+.travel-media>.memory-photo:first-child::after{display:block;content:"✧";background:none;clip-path:none;position:absolute;top:auto;left:0;right:0;bottom:1px;width:100%;height:18px;transform:none;color:#9b6c39;text-align:center;font-size:16px}
+@media(max-width:600px){.details-media.travel-media{gap:18px 9px;padding:12px 3px 8px}.travel-media>.memory-photo:first-child{width:70%}.travel-media>.memory-photo:first-child img{max-height:230px}.page.travel-page{gap:12px}}
