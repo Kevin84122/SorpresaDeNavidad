@@ -22,3 +22,26 @@
 .cover-copy p{white-space:normal;width:108%;max-width:108%;font-size:2.45cqw;line-height:1.28;text-shadow:0 2px 8px #180609;}
 .cover-copy .date,.cover-copy .signature{text-shadow:0 1px 6px #180609;}
 @media(max-width:600px){.cover-copy{left:20%;right:20%;top:7.5%;height:55%;padding:1cqw 0;}.cover-copy h1{font-size:6.1cqw;}.cover-copy p{font-size:3.2cqw;width:100%;max-width:100%;}.cover-copy .date,.cover-copy .signature{font-size:2.2cqw;}.cover-copy .start{width:76%;padding:4px 0;min-height:44px;}}
+
+/* V2.9 — continuidad visual de la apertura a la primera nota */
+#opening.opening-arrive .book-stage{animation:stageArrival .55s ease-out both}
+@keyframes stageArrival{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+#opening .book,#opening .book-cover{transition-duration:3s}
+#opening.opening-depart{position:fixed;inset:0;z-index:8;pointer-events:none;animation:openingDepart .7s cubic-bezier(.4,0,.25,1) both}
+#opening.opening-depart .book-stage{animation:bookIntoPaper .7s ease-in-out both}
+#opening.opening-depart .opening-caption{animation:captionDepart .3s ease-out both}
+#experience.reader-arrive .reader{animation:readerArrival .7s cubic-bezier(.2,.65,.3,1) both}
+@keyframes openingDepart{0%{opacity:1}100%{opacity:0}}
+@keyframes bookIntoPaper{from{transform:scale(1)}to{transform:scale(1.16) translateY(-8px)}}
+@keyframes captionDepart{to{opacity:0;transform:translateY(8px)}}
+@keyframes readerArrival{0%{opacity:0;transform:translateY(20px) scale(.92);filter:brightness(.86)}100%{opacity:1;transform:none;filter:brightness(1)}}
+/* Movimiento de papel con perspectiva, luz y sombra progresivas */
+.reader{perspective:1300px}
+.page.sheet-forward,.page.sheet-backward{animation-duration:.65s;animation-timing-function:cubic-bezier(.42,0,.22,1)}
+@keyframes sheetForward{0%{transform:translateX(0) rotateY(0) rotateZ(0);opacity:1}42%{transform:translateX(-30%) rotateY(-12deg) rotateZ(-2deg);opacity:1;box-shadow:14px 16px 32px #0007}100%{transform:translateX(-110%) rotateY(-23deg) rotateZ(-5deg);opacity:0}}
+@keyframes sheetBackward{0%{transform:translateX(0) rotateY(0) rotateZ(0);opacity:1}42%{transform:translateX(30%) rotateY(12deg) rotateZ(2deg);opacity:1;box-shadow:-14px 16px 32px #0007}100%{transform:translateX(110%) rotateY(23deg) rotateZ(5deg);opacity:0}}
+@keyframes revealForward{from{transform:translateX(10px) scale(.99);filter:brightness(.90)}to{transform:none;filter:brightness(1)}}
+@keyframes revealBackward{from{transform:translateX(-10px) scale(.99);filter:brightness(.90)}to{transform:none;filter:brightness(1)}}
+/* Reservar el espacio de los subtítulos evita que la hoja salte al aparecer. */
+.song-captions[hidden]{display:block!important;visibility:hidden}
+@media(prefers-reduced-motion:reduce){#opening.opening-depart,#opening.opening-depart .book-stage,#experience.reader-arrive .reader{animation:none!important}#opening.opening-depart{opacity:0}}
