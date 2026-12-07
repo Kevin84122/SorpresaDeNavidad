@@ -5,8 +5,10 @@ const welcome = $("welcome"), opening = $("opening"), experience = $("experience
 const scene = $("scene"), book = $("book"), start = $("startButton");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 // Tiempos absolutos de la canción (segundos). Ajustables a oído.
-const SECOND_NOTE = 11;
-const INTRO_END = 16;
+const FIRST_NOTE = 6;
+const SECOND_NOTE = 10.75;
+const INTRO_END = 15.5;
+const SHEET_TIME = 0.65;
 const pages = [
   {chapter:"I",title:"Mi Rosita Hermosa",text:"Hay momentos que se convierten en recuerdos y personas que se convierten en hogar y realmente contigo es el lugar donde siempre quiero estar."},
   {chapter:"II",title:"AMOR",text:"Este libro apenas es el comienzo de ello Y Todavía nos quedan muchas páginas por escribir juntos Te Amo."},
@@ -16,26 +18,23 @@ let current = 0, busy = false, touchX = null, turning = false;
 let intro = false, introTimer = null, audioFailed = false, startedAt = 0, session = 0;
 const nav = document.querySelector(".page-nav");
 function stopIntro(){ clearInterval(introTimer); introTimer=null; intro=false; nav.style.visibility=""; $("home").style.visibility=""; }
+function clock(){return audioFailed ? (performance.now()-startedAt)/1000 : music.currentTime;}
 function syncIntro(){
-  if(!intro || experience.hidden) return;
-  const t = audioFailed ? (performance.now()-startedAt)/1000 : music.currentTime;
-  if(t>=INTRO_END){
-    if(turning) return;
-    if(current!==2) { changePage(2); }
-    if(!turning) { stopIntro(); updateNavigation(); }
-    return;
-  }
-  const target=t>=SECOND_NOTE?1:0;
+  if(!intro || experience.hidden || turning) return;
+  const t=clock();
+  const target=t>=INTRO_END-(reduced.matches?0:SHEET_TIME)?2:t>=SECOND_NOTE?1:0;
   if(current!==target) changePage(target);
+  if(t>=INTRO_END && current===2 && !turning){stopIntro();updateNavigation();syncCaptions();}
 }
 function beginIntro(){
   intro=true; current=0; nav.style.visibility="hidden"; $("home").style.visibility="hidden";
   renderPage(); syncIntro();
-  if(intro) introTimer=setInterval(syncIntro,100);
+  if(intro) introTimer=setInterval(syncIntro,25);
 }
-const delay = ms => new Promise(resolve => setTimeout(resolve, reduced.matches ? 0 : ms));
+const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
+async function until(seconds){while(clock()<seconds) await delay(20);}
 function updateMusic(){toggle.textContent=music.paused?"♫":"Ⅱ";toggle.setAttribute("aria-label",music.paused?"Reproducir música":"Pausar música");}
-async function playMusic(){const token=session;try{await music.play();if(token===session)audioFailed=false;}catch(e){if(token===session)audioFailed=true;console.info("Audio pendiente o no disponible:",e.message);}updateMusic();}
+async function playMusic(){const token=session;try{await music.play();if(token===session)audioFailed=false;}catch(e){if(token===session){if(!audioFailed)startedAt=performance.now()-music.currentTime*1000;audioFailed=true;}console.info("Audio pendiente o no disponible:",e.message);}updateMusic();}
 music.volume=.5;music.addEventListener("play",updateMusic);music.addEventListener("pause",updateMusic);
 toggle.addEventListener("click",()=>music.paused?playMusic():music.pause());
 for(let i=0;i<22;i++){const m=document.createElement("span");m.className="mote";m.textContent="✦";m.style.left=`${Math.random()*100}%`;m.style.top=`${Math.random()*100}%`;m.style.animationDelay=`${Math.random()*5}s`;$("motes").append(m);}
@@ -70,13 +69,34 @@ function changePage(target){
     if(finished)return; finished=true; old.remove();
     el.classList.remove("reveal-forward","reveal-backward");
     turning=false;
-    if(intro && current===2) stopIntro();
+    if(intro) syncIntro();
     updateNavigation();
   }
   old.addEventListener("animationend",finish,{once:true});
   setTimeout(finish,750);
 }
-start.addEventListener("click",async()=>{if(busy)return;busy=true;start.disabled=true;session++;audioFailed=false;startedAt=performance.now();music.currentTime=0;playMusic();scene.classList.add("zoom");await delay(2500);welcome.hidden=true;opening.hidden=false;toggle.hidden=false;await delay(150);book.classList.add("open");await delay(3450);opening.hidden=true;experience.hidden=false;beginIntro();$("page").focus();busy=false;});
+start.addEventListener("click",async()=>{
+  if(busy)return;
+  busy=true;start.disabled=true;session++;audioFailed=false;
+  startedAt=performance.now();music.currentTime=0;playMusic();
+  scene.classList.add("zoom");
+  await until(2.5);
+  welcome.hidden=true;opening.hidden=false;toggle.hidden=false;
+  opening.classList.add("opening-arrive");
+  await until(2.65);
+  book.classList.add("open");
+  await until(FIRST_NOTE);
+  // Superponer escenas para que la primera hoja nazca del libro abierto.
+  opening.classList.remove("opening-arrive");
+  opening.classList.add("opening-depart");
+  experience.classList.add("reader-arrive");
+  experience.hidden=false;
+  beginIntro();
+  await delay(reduced.matches?0:700);
+  opening.hidden=true;opening.classList.remove("opening-depart");
+  experience.classList.remove("reader-arrive");
+  $("page").focus({preventScroll:true});busy=false;
+});
 function move(n){if(intro||busy||turning||experience.hidden)return;const next=current+n;if(next>=0&&next<pages.length){changePage(next);}}
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));
 $("page").addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX;},{passive:true});$("page").addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>45)move(dx<0?1:-1);},{passive:true});
@@ -109,4 +129,4 @@ function syncCaptions(){
 // También observa el desbloqueo al terminar de deslizar la tercera hoja.
 setInterval(syncCaptions,100);
 $("home").addEventListener("click",syncCaptions);
-console.log("SorpresaDeNavidad V2.6");
+console.log("SorpresaDeNavidad V2.9");
