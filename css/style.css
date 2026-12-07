@@ -57,3 +57,7 @@
 
 /* V2.11: los movimientos de la introducción los controla el reloj del MP3. */
 .scene,.cover-copy,#opening .book,#opening .book-cover{transition:none!important}
+
+/* V2.12: indicador musical cuando no hay subtítulo programado */
+.song-line{min-height:3em;display:grid;place-items:center}
+.song-captions.instrumental .song-line{color:#edc481;font-style:normal;letter-spacing:.35em;text-shadow:0 0 12px #e8ad6566}
