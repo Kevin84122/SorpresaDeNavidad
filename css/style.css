@@ -86,3 +86,6 @@
 .memory-video::before,.memory-video::after{content:"";position:absolute;z-index:2;width:17px;height:17px;background:linear-gradient(135deg,#fce4a4,#b48039);clip-path:polygon(0 0,100% 0,0 100%);top:-2px;left:-2px;pointer-events:none}
 .memory-video::after{top:auto;left:auto;bottom:-2px;right:-2px;transform:rotate(180deg)}
 @media(max-width:600px){.page.video-page{padding:18px 12px;gap:9px}.memory-video{width:min(100%,210px,calc(39vh * 9 / 16 + 16px));padding:5px}}
+#pageText {
+    white-space: pre-line;
+}
