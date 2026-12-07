@@ -12,7 +12,8 @@ const SHEET_TIME = 0.65;
 const pages = [
   {chapter:"I",title:"MI ROSITA HERMOSA",text:"Hay Momentos Que Se Convierten En Recuerdos Y Personas Que Se Convierten En Hogar Y Realmente Contigo Es El Lugar Donde Siempre Quiero Estar."},
   {chapter:"II",title:"AMOR",text:"Este Libro Apenas Es El Comienzo De Ello Y Todavía Nos Quedan Muchas Páginas Por Escribir Juntos Te Amo."},
-  {chapter:"CAPÍTULO I",title:"NESTRO INICIO",text:"Éramos Dos Niños Con Un Mundo Por Descubrir, Sin Imaginar Que Algún Día Nuestros Caminos Se Encontrarían Para Escribir Una Historia Juntos. Nunca Imagine El Conocerte Pero Me Alegro Mucho De Haberlo Hecho",photos:[{src:"assets/images/Imagen_Hoja1_Yo.jpeg",alt:"Fotografía de Kevin de pequeño"},{src:"assets/images/Imagen_Hoja1_Rosita.jpeg",alt:"Fotografía de Rosa de pequeña"}]}
+  {chapter:"CAPÍTULO I",title:"NESTRO INICIO",text:"Éramos Dos Niños Con Un Mundo Por Descubrir, Sin Imaginar Que Algún Día Nuestros Caminos Se Encontrarían Para Escribir Una Historia Juntos. Nunca Imagine El Conocerte Pero Me Alegro Mucho De Haberlo Hecho",photos:[{src:"assets/images/Imagen_Hoja1_Yo.jpeg",alt:"Fotografía de Kevin de pequeño"},{src:"assets/images/Imagen_Hoja1_Rosita.jpeg",alt:"Fotografía de Rosa de pequeña"}]},
+  {chapter:"CAPÍTULO II",title:"Qué bonito coincidir",text:"De todos los caminos que pudimos tomar, qué bonito que la vida nos hizo coincidir.",dedication:"Y desde entonces, mis recuerdos favoritos llevan tu nombre.",video:"assets/videos/VIDEO_PELEA_HOJA2.mp4",poster:"assets/videos/VIDEO_PELEA_HOJA2.jpg"}
 ];
 // Precargar las fotos para la llegada de la tercera hoja.
 const photoPreloads = pages.flatMap(p => p.photos || []).map(photo => {
@@ -68,8 +69,10 @@ function renderPage(){
   $("chapter").textContent=p.chapter; $("pageTitle").textContent=p.title;
   $("pageText").textContent=p.text;
   const leaf = $("page");
-  leaf.classList.toggle("memory-page", Boolean(p.photos?.length));
-  leaf.querySelectorAll(".memory-gallery,.memory-dedication").forEach(node=>node.remove());
+  leaf.classList.toggle("memory-page", Boolean(p.photos?.length || p.video));
+  leaf.classList.toggle("video-page", Boolean(p.video));
+  leaf.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load();});
+  leaf.querySelectorAll(".memory-gallery,.memory-dedication,.memory-video").forEach(node=>node.remove());
   if(p.photos?.length){
     const gallery=document.createElement("div"); gallery.className="memory-gallery";
     p.photos.forEach(photo=>{
@@ -81,6 +84,15 @@ function renderPage(){
     leaf.insertBefore(gallery,$("pageText"));
     if(p.dedication){const dedication=document.createElement("div"); dedication.className="memory-dedication"; dedication.textContent=p.dedication; leaf.insertBefore(dedication,leaf.querySelector(".page-heart"));}
   }
+  if(p.video){
+    const frame=document.createElement("figure");frame.className="memory-video";
+    const video=document.createElement("video");
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.controls=true;video.preload="metadata";video.poster=p.poster;video.src=p.video;
+    video.setAttribute("aria-label","Nuestro video juntos");
+    frame.append(video);leaf.insertBefore(frame,$("pageText"));
+    if(p.dedication){const d=document.createElement("div");d.className="memory-dedication";d.textContent=p.dedication;leaf.insertBefore(d,leaf.querySelector(".page-heart"));}
+    if(!reduced.matches && !experience.hidden) video.play().catch(()=>{});
+  }
   $("pageCount").textContent=`${current+1} / ${pages.length}`;
   updateNavigation();
 }
@@ -90,6 +102,7 @@ function changePage(target){
   const el=$("page"), direction=target>current?1:-1;
   if(reduced.matches || turning){current=target;renderPage();return;}
   const old=el.cloneNode(true);
+  old.querySelectorAll("video").forEach(v=>{const img=document.createElement("img");img.src=v.poster;img.alt="";img.className="video-poster";v.replaceWith(img);});
   old.removeAttribute("id"); old.removeAttribute("tabindex");
   old.querySelectorAll("[id]").forEach(node=>node.removeAttribute("id"));
   old.setAttribute("aria-hidden","true"); old.inert=true;
@@ -166,9 +179,9 @@ start.addEventListener("click",async()=>{
 });
 function move(n){if(intro||busy||turning||experience.hidden)return;const next=current+n;if(next>=0&&next<pages.length){changePage(next);}}
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));
-$("page").addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX;},{passive:true});$("page").addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>45)move(dx<0?1:-1);},{passive:true});
-document.addEventListener("keydown",e=>{if(!experience.hidden){if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);}});
-$("home").addEventListener("click",()=>{if(busy||turning)return;session++;stopIntro();music.pause();music.currentTime=0;experience.hidden=true;opening.hidden=true;toggle.hidden=true;book.classList.remove("open");scene.classList.remove("zoom");welcome.hidden=false;start.disabled=false;start.focus();});
+$("page").addEventListener("touchstart",e=>{touchX=e.target.closest("video")?null:e.changedTouches[0].clientX;},{passive:true});$("page").addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>45)move(dx<0?1:-1);},{passive:true});
+document.addEventListener("keydown",e=>{if(!experience.hidden && !e.target.closest?.("video")){if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);}});
+$("home").addEventListener("click",()=>{if(busy||turning)return;$("page").querySelectorAll("video").forEach(v=>v.pause());session++;stopIntro();music.pause();music.currentTime=0;experience.hidden=true;opening.hidden=true;toggle.hidden=true;book.classList.remove("open");scene.classList.remove("zoom");welcome.hidden=false;start.disabled=false;start.focus();});
 // V2.6: subtítulos independientes del libro.
 // El JSON contiene ejemplos originales, no una traducción de la canción.
 const captions = document.createElement("aside");
@@ -208,4 +221,4 @@ function syncCaptions(){
 function captionFrame(){syncCaptions();requestAnimationFrame(captionFrame);}
 requestAnimationFrame(captionFrame);
 $("home").addEventListener("click",syncCaptions);
-console.log("SorpresaDeNavidad V2.15");
+console.log("SorpresaDeNavidad V2.17");
