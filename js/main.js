@@ -160,7 +160,8 @@ captions.innerHTML = '<div class="caption-ornament" aria-hidden="true">───
 document.querySelector(".reader").append(captions);
 const captionLine = captions.querySelector(".song-line");
 let cues = [], shownCue = null;
-fetch("assets/music/subtitles.json?v=2.6")
+let captionState = "hidden";
+fetch("assets/music/subtitles.json?v=2.12")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => { cues = data.filter(c => Number.isFinite(c.start) && Number.isFinite(c.end) && c.end > c.start && typeof c.text === "string").sort((a,b)=>a.start-b.start); syncCaptions(); })
   .catch(e => console.warn("Subtítulos no disponibles:", e));
@@ -170,12 +171,18 @@ function updateCaptionMotion(cue,t){
 }
 function syncCaptions(){
   const t = music.currentTime;
-  const cue = !experience.hidden && !intro && t >= INTRO_END && !audioFailed
-    ? cues.find(c => t >= c.start && t < c.end) || null : null;
-  if(cue === shownCue) { updateCaptionMotion(cue,t); return; }
-  shownCue = cue;
-  captions.hidden = !cue;
-  captionLine.textContent = cue ? cue.text : "";
+  // Después de la introducción, conservar el espacio incluso al repetirse el MP3.
+  const visible = !experience.hidden && !intro && !busy && !audioFailed;
+  const cue = visible ? cues.find(c => t >= c.start && t < c.end) || null : null;
+  const state = !visible ? "hidden" : cue ? "voice" : "instrumental";
+  if (state !== captionState || cue !== shownCue) {
+    captionState = state;
+    shownCue = cue;
+    captions.hidden = !visible;
+    captions.classList.toggle("instrumental", state === "instrumental");
+    captions.querySelector(".caption-ornament").style.visibility = state === "instrumental" ? "hidden" : "";
+    captionLine.textContent = cue ? cue.text : visible ? "♪ ♫ ♪" : "";
+  }
   updateCaptionMotion(cue,t);
 }
 ["timeupdate","seeked","play","pause","ended"].forEach(e=>music.addEventListener(e,syncCaptions));
@@ -183,4 +190,4 @@ function syncCaptions(){
 function captionFrame(){syncCaptions();requestAnimationFrame(captionFrame);}
 requestAnimationFrame(captionFrame);
 $("home").addEventListener("click",syncCaptions);
-console.log("SorpresaDeNavidad V2.11");
+console.log("SorpresaDeNavidad V2.12");
