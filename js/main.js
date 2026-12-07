@@ -12,8 +12,12 @@ const SHEET_TIME = 0.65;
 const pages = [
   {chapter:"I",title:"Mi Rosita Hermosa",text:"Hay momentos que se convierten en recuerdos y personas que se convierten en hogar y realmente contigo es el lugar donde siempre quiero estar."},
   {chapter:"II",title:"AMOR",text:"Este libro apenas es el comienzo de ello Y Todavía nos quedan muchas páginas por escribir juntos Te Amo."},
-  {chapter:"CAPÍTULO I",title:"Nuestros momentos",text:"Aquí guardaremos nuestras fotografías y todos esos pequeños momentos que hacen especial nuestra historia."}
+  {chapter:"CAPÍTULO I",title:"Nuestros primeros capítulos",text:"Éramos dos niños con un mundo por descubrir, sin imaginar que algún día nuestros caminos se encontrarían para escribir una historia juntos.",dedication:"Antes de conocernos, la vida ya estaba escribiendo nuestras primeras páginas.",photos:[{src:"assets/images/Imagen_Hoja1_Yo.jpeg",alt:"Fotografía de Kevin de pequeño"},{src:"assets/images/Imagen_Hoja1_Rosita.jpeg",alt:"Fotografía de Rosa de pequeña"}]}
 ];
+// Precargar las fotos para la llegada de la tercera hoja.
+const photoPreloads = pages.flatMap(p => p.photos || []).map(photo => {
+  const img = new Image(); img.src = photo.src; return img;
+});
 let current = 0, busy = false, touchX = null, turning = false;
 let intro = false, introTimer = null, audioFailed = false, session = 0;
 const nav = document.querySelector(".page-nav");
@@ -63,6 +67,20 @@ function renderPage(){
   const p=pages[current];
   $("chapter").textContent=p.chapter; $("pageTitle").textContent=p.title;
   $("pageText").textContent=p.text;
+  const leaf = $("page");
+  leaf.classList.toggle("memory-page", Boolean(p.photos?.length));
+  leaf.querySelectorAll(".memory-gallery,.memory-dedication").forEach(node=>node.remove());
+  if(p.photos?.length){
+    const gallery=document.createElement("div"); gallery.className="memory-gallery";
+    p.photos.forEach(photo=>{
+      const frame=document.createElement("figure"); frame.className="memory-photo";
+      const img=document.createElement("img"); img.src=photo.src; img.alt=photo.alt; img.decoding="async";
+      frame.append(img); gallery.append(frame);
+    });
+    const heart=document.createElement("span"); heart.className="memory-heart"; heart.textContent="♡"; heart.setAttribute("aria-hidden","true"); gallery.append(heart);
+    leaf.insertBefore(gallery,$("pageText"));
+    if(p.dedication){const dedication=document.createElement("div"); dedication.className="memory-dedication"; dedication.textContent=p.dedication; leaf.insertBefore(dedication,leaf.querySelector(".page-heart"));}
+  }
   $("pageCount").textContent=`${current+1} / ${pages.length}`;
   updateNavigation();
 }
@@ -161,9 +179,7 @@ document.querySelector(".reader").append(captions);
 const captionLine = captions.querySelector(".song-line");
 let cues = [], shownCue = null;
 let captionState = "hidden";
-fetch("assets/music/subtitles.json?v=2.13", {
-    cache: "no-store"
-})
+fetch("assets/music/subtitles.json?v=2.14", {cache:"no-store"})
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => { cues = data.filter(c => Number.isFinite(c.start) && Number.isFinite(c.end) && c.end > c.start && typeof c.text === "string").sort((a,b)=>a.start-b.start); syncCaptions(); })
   .catch(e => console.warn("Subtítulos no disponibles:", e));
@@ -192,4 +208,4 @@ function syncCaptions(){
 function captionFrame(){syncCaptions();requestAnimationFrame(captionFrame);}
 requestAnimationFrame(captionFrame);
 $("home").addEventListener("click",syncCaptions);
-console.log("SorpresaDeNavidad V2.12");
+console.log("SorpresaDeNavidad V2.15");
