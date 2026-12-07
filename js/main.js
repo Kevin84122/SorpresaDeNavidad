@@ -13,7 +13,8 @@ const pages = [
   {chapter:"I",title:"MI ROSITA HERMOSA",text:"Hay Momentos Que Se Convierten En Recuerdos Y Personas Que Se Convierten En Hogar Y Realmente Contigo Es El Lugar Donde Siempre Quiero Estar."},
   {chapter:"II",title:"AMOR",text:"Este Libro Apenas Es El Comienzo De Ello Y Todavía Nos Quedan Muchas Páginas Por Escribir Juntos Te Amo."},
   {chapter:"CAPÍTULO I",title:"NESTRO INICIO",text:"Éramos Dos Niños Con Un Mundo Por Descubrir, Sin Imaginar Que Algún Día Nuestros Caminos Se Encontrarían Para Escribir Una Historia Juntos. Nunca Imagine El Conocerte Pero Me Alegro Mucho De Haberlo Hecho",photos:[{src:"assets/images/Imagen_Hoja1_Yo.jpeg",alt:"Fotografía de Kevin de pequeño"},{src:"assets/images/Imagen_Hoja1_Rosita.jpeg",alt:"Fotografía de Rosa de pequeña"}]},
-  {chapter:"CAPÍTULO II",title:"ALTOS Y BAJOS",text:"Sé Que Hemos Tenido Días Buenos Y Malos, Como Todos En Este Mundo. Hubo Un Momento En El Que Sentí Que Nuestra Historia Llegaba A Su Fin, Y Me Dolía Imaginar Un Futuro En El Que Ya No Estuvieras A Mi Lado. \n\n Quizás No Siempre He Sabido Amarte De La Manera Correcta, Pero Incluso En Nuestros Peores Momentos, Nunca Dejaste De Ser Alguien Especial Para Mí. \n\n No Quiero Una Historia Perfecta, Quiero Una Historia Contigo, En La Que Aprendamos De Nuestros Errores, Cuidemos Nuestro Amor Y Nunca Olvidemos Lo Mucho Que Significamos El Uno Para El Otro.",video:"assets/videos/VIDEO_PELEA_HOJA2.mp4",poster:"assets/videos/VIDEO_PELEA_HOJA2.jpg"}
+  {"chapter": "CAPÍTULO II", "title": "ALTOS Y BAJOS", "text": "Sé Que Hemos Tenido Días Buenos Y Malos, Como Todos En Este Mundo. Hubo Un Momento En El Que Sentí Que Nuestra Historia Llegaba A Su Fin, Y Me Dolía Imaginar Un Futuro En El Que Ya No Estuvieras A Mi Lado.\n\nQuizás No Siempre He Sabido Amarte De La Manera Correcta, Pero Incluso En Nuestros Peores Momentos, Nunca Dejaste De Ser Alguien Especial Para Mí.\n\nNo Quiero Una Historia Perfecta, Quiero Una Historia Contigo, En La Que Aprendamos De Nuestros Errores, Cuidemos Nuestro Amor Y Nunca Olvidemos Lo Mucho Que Significamos El Uno Para El Otro.", "video": "assets/videos/VIDEO_PELEA_HOJA2.mp4", "poster": "assets/videos/VIDEO_PELEA_HOJA2.jpg"},
+  {"chapter": "CAPÍTULO III", "title": "NUESTRA VERSIÓN MÁS FELIZ", "text": "Contigo descubrí que el amor también vive en las risas, en las tonterías y en esos pequeños momentos donde simplemente somos nosotros.\n\nMe encanta poder ser yo contigo, sin miedo a hacer el ridículo, porque hasta nuestras locuras se convierten en mis recuerdos favoritos.", "photos": [{"src": "assets/images/Imagen_Hoja3_Beso.webp", "alt": "Un momento juntos al aire libre"}, {"src": "assets/images/Imagen_Hoja3_Sonriendo.webp", "alt": "Un recuerdo con mascarillas faciales"}, {"src": "assets/images/Imagen_Hoja3.webp", "alt": "Una foto divertida juntos"}]}
 ];
 // Precargar las fotos para la llegada de la tercera hoja.
 const photoPreloads = pages.flatMap(p => p.photos || []).map(photo => {
@@ -71,16 +72,18 @@ function renderPage(){
   const leaf = $("page");
   leaf.classList.toggle("memory-page", Boolean(p.photos?.length || p.video));
   leaf.classList.toggle("video-page", Boolean(p.video));
+  leaf.classList.toggle("trio-page", p.photos?.length === 3);
   leaf.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load();});
   leaf.querySelectorAll(".memory-gallery,.memory-dedication,.memory-video").forEach(node=>node.remove());
   if(p.photos?.length){
     const gallery=document.createElement("div"); gallery.className="memory-gallery";
+    if(p.photos.length===3) gallery.classList.add("memory-trio");
     p.photos.forEach(photo=>{
       const frame=document.createElement("figure"); frame.className="memory-photo";
       const img=document.createElement("img"); img.src=photo.src; img.alt=photo.alt; img.decoding="async";
       frame.append(img); gallery.append(frame);
     });
-    const heart=document.createElement("span"); heart.className="memory-heart"; heart.textContent="♡"; heart.setAttribute("aria-hidden","true"); gallery.append(heart);
+    const heart=document.createElement("span"); heart.className="memory-heart"; heart.textContent="♡"; heart.setAttribute("aria-hidden","true"); if(p.photos.length!==3) gallery.append(heart);
     leaf.insertBefore(gallery,$("pageText"));
     if(p.dedication){const dedication=document.createElement("div"); dedication.className="memory-dedication"; dedication.textContent=p.dedication; leaf.insertBefore(dedication,leaf.querySelector(".page-heart"));}
   }
@@ -221,4 +224,4 @@ function syncCaptions(){
 function captionFrame(){syncCaptions();requestAnimationFrame(captionFrame);}
 requestAnimationFrame(captionFrame);
 $("home").addEventListener("click",syncCaptions);
-console.log("SorpresaDeNavidad V2.17");
+console.log("SorpresaDeNavidad V2.18");
