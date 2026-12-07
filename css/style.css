@@ -45,3 +45,15 @@
 /* Reservar el espacio de los subtítulos evita que la hoja salte al aparecer. */
 .song-captions[hidden]{display:block!important;visibility:hidden}
 @media(prefers-reduced-motion:reduce){#opening.opening-depart,#opening.opening-depart .book-stage,#experience.reader-arrive .reader{animation:none!important}#opening.opening-depart{opacity:0}}
+
+/* V2.10: la página derecha del libro se amplía hasta el lector. */
+#opening .book,#opening .book-cover{transition-duration:2.65s}
+#opening.opening-bridge{position:fixed;inset:0;z-index:8;pointer-events:none}
+#experience.reader-bridge{z-index:9;overflow:hidden;background:transparent}
+#experience.reader-bridge:before{visibility:hidden}
+#experience.reader-bridge .reader{perspective:none}
+#experience.reader-bridge .page{transform-origin:top left;will-change:transform,opacity}
+#experience.reader-bridge .song-captions{visibility:hidden}
+
+/* V2.11: los movimientos de la introducción los controla el reloj del MP3. */
+.scene,.cover-copy,#opening .book,#opening .book-cover{transition:none!important}
