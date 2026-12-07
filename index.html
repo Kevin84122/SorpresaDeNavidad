@@ -1,105 +1,59 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="robots" content="noindex, nofollow">
-
-    <title>Una Navidad Especial Para Ti</title>
-
-    <link rel="stylesheet" href="css/style.css?v=1.1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Una Navidad especial para ti</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='58' fill='%23e9bd75'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=2.0">
 </head>
-
 <body>
-
-    <!-- Decoración ambiental -->
-    <div id="particles" aria-hidden="true"></div>
-
-    <!-- Música de fondo -->
-    <audio id="backgroundMusic" loop preload="none">
-        <source src="assets/music/navidad.mp3"
-                type="audio/mpeg">
-    </audio>
-
-    <!-- Control de música -->
-    <button id="musicToggle"
-            class="music-toggle"
-            aria-label="Reproducir música"
-            hidden>
-        ♫
-    </button>
-
-    <main id="app">
-
-        <!-- Pantalla de bienvenida -->
-        <section id="welcome" class="screen">
-
-            <div class="decorative-frame"></div>
-
-            <div class="content">
-
-                <div class="heart">♡</div>
-
-                <span class="subtitle">
-                    DICIEMBRE · 2026
-                </span>
-
-                <h1>
-                    Una Navidad<br>
-                    especial para ti.
-                </h1>
-
-                <p class="phrase">
-                    Entre tantas luces, regalos y deseos,
-                    mi parte favorita de la Navidad
-                    siempre será compartirla contigo.
-                </p>
-
-                <button id="startButton"
-                        class="main-button">
-                    Comenzar →
-                </button>
-
-                <span class="signature">
-                    Hecho con amor, para ti
-                </span>
-
-            </div>
-
-        </section>
-
-        <!-- Inicio de la experiencia -->
-        <section id="experience"
-                 class="screen" hidden>
-
-            <div class="decorative-frame"></div>
-
-            <div class="content">
-
-                <div class="heart">✧</div>
-
-                <span class="subtitle">
-                    NUESTRA NAVIDAD
-                </span>
-
-                <h2>Bienvenida, mi amor.</h2>
-
-                <p class="phrase">
-                    Esto es solo el comienzo
-                    de algo especial.
-                </p>
-
-                <!-- Aquí agregaremos las sorpresas -->
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <script src="js/main.js?v=1.1" defer></script>
-
+<audio id="backgroundMusic" loop preload="none" src="assets/music/navidad.mp3"></audio>
+<button id="musicToggle" class="music-toggle" aria-label="Reproducir música" hidden>♫</button>
+<main id="app">
+<section id="welcome" aria-label="Portada de bienvenida">
+  <div class="scene" id="scene">
+    <img class="art" src="assets/images/portada.webp" alt="Rincón acogedor con chimenea, vela, chocolate caliente y un libro con una casita dorada">
+    <div class="cover-copy" id="coverCopy">
+      <div class="heart" aria-hidden="true">♡</div>
+      <div class="date">DICIEMBRE · 2026</div>
+      <h1>Una Navidad<br>especial para ti.</h1>
+      <div class="ornament" aria-hidden="true">──── ♡ ────</div>
+      <p>Entre tantas luces, regalos y deseos,<br>mi parte favorita de la Navidad<br>siempre será compartirla contigo.</p>
+      <button class="start" id="startButton">Comenzar <span aria-hidden="true">→</span></button>
+      <div class="signature">HECHO CON AMOR, PARA TI</div>
+    </div>
+    <div class="motes" id="motes" aria-hidden="true"></div>
+  </div>
+</section>
+<section id="opening" hidden aria-label="El libro se abre">
+  <div class="opening-room"></div>
+  <div class="book-stage">
+    <div class="book" id="book" aria-hidden="true">
+      <div class="book-back"></div><div class="paper-stack"></div>
+      <div class="first-page"><span>♡</span><small>CAPÍTULO I</small><strong>Nuestra historia</strong><i>Todo comienza aquí...</i></div>
+      <div class="book-cover"><div class="cover-front"></div><div class="cover-inside">♡</div></div>
+    </div>
+  </div>
+  <div class="opening-caption">Hay historias que merecen ser guardadas para siempre.</div>
+</section>
+<section id="experience" hidden>
+  <div class="reader">
+    <div class="page" id="page" tabindex="-1">
+      <span class="chapter" id="chapter"></span>
+      <h2 id="pageTitle"></h2>
+      <div class="page-ornament">❦</div>
+      <p id="pageText"></p>
+      <span class="page-heart">♡</span>
+    </div>
+    <nav class="page-nav" aria-label="Páginas del libro">
+      <button id="prev">← Anterior</button><span id="pageCount"></span><button id="next">Siguiente →</button>
+    </nav>
+    <button id="home" class="home">Volver a la portada</button>
+  </div>
+</section>
+</main>
+<script src="js/main.js?v=2.0" defer></script>
 </body>
 </html>
