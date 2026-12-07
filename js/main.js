@@ -14,7 +14,8 @@ const pages = [
   {chapter:"II",title:"AMOR",text:"Este Libro Apenas Es El Comienzo De Ello Y Todavía Nos Quedan Muchas Páginas Por Escribir Juntos Te Amo."},
   {chapter:"CAPÍTULO I",title:"NESTRO INICIO",text:"Éramos Dos Niños Con Un Mundo Por Descubrir, Sin Imaginar Que Algún Día Nuestros Caminos Se Encontrarían Para Escribir Una Historia Juntos. Nunca Imagine El Conocerte Pero Me Alegro Mucho De Haberlo Hecho",photos:[{src:"assets/images/Imagen_Hoja1_Yo.jpeg",alt:"Fotografía de Kevin de pequeño"},{src:"assets/images/Imagen_Hoja1_Rosita.jpeg",alt:"Fotografía de Rosa de pequeña"}]},
   {"chapter": "CAPÍTULO II", "title": "ALTOS Y BAJOS", "text": "Sé Que Hemos Tenido Días Buenos Y Malos, Como Todos En Este Mundo. Hubo Un Momento En El Que Sentí Que Nuestra Historia Llegaba A Su Fin, Y Me Dolía Imaginar Un Futuro En El Que Ya No Estuvieras A Mi Lado.\n\nQuizás No Siempre He Sabido Amarte De La Manera Correcta, Pero Incluso En Nuestros Peores Momentos, Nunca Dejaste De Ser Alguien Especial Para Mí.\n\nNo Quiero Una Historia Perfecta, Quiero Una Historia Contigo, En La Que Aprendamos De Nuestros Errores, Cuidemos Nuestro Amor Y Nunca Olvidemos Lo Mucho Que Significamos El Uno Para El Otro.", "video": "assets/videos/VIDEO_PELEA_HOJA2.mp4", "poster": "assets/videos/VIDEO_PELEA_HOJA2.jpg"},
-  {"chapter": "CAPÍTULO III", "title": "MOMENTOS FELICES", "text": "He Vivido Muchos Momentos Felices A Lo Largo De Mi Vida, Pero Desde Que Llegaste A Ella, Descubrí Una Forma Diferente De Ser Feliz. \n\n Contigo No Necesito Grandes Planes Ni Lugares Extraordinarios, Porque Hasta El Día Más Simple Puede Convertirse En Uno De Mis Recuerdos Más Bonitos Si Estás A Mi Lado. \n\n Ojalá Nunca Perdamos Esa Bonita Costumbre De Ser Felices Juntos, Incluso Cuando La Vida Nos Haga Crecer Y Cambiar. ", "photos": [{"src": "assets/images/Imagen_Hoja3_Beso.jpeg", "alt": "Un momento juntos al aire libre"}, {"src": "assets/images/Imagen_Hoja3_Sonriendo.jpeg", "alt": "Un recuerdo con mascarillas faciales"}, {"src": "assets/images/Imagen_Hoja3.jpeg", "alt": "Una foto divertida juntos"}]}
+  {"chapter": "CAPÍTULO III", "title": "MOMENTOS FELICES", "text": "He Vivido Muchos Momentos Felices A Lo Largo De Mi Vida, Pero Desde Que Llegaste A Ella, Descubrí Una Forma Diferente De Ser Feliz.\n\nContigo No Necesito Grandes Planes Ni Lugares Extraordinarios, Porque Hasta El Día Más Simple Puede Convertirse En Uno De Mis Recuerdos Más Bonitos Si Estás A Mi Lado.\n\nOjalá Nunca Perdamos Esa Bonita Costumbre De Ser Felices Juntos, Incluso Cuando La Vida Nos Haga Crecer Y Cambiar.", "photos": [{"src": "assets/images/Imagen_Hoja3_Beso.jpeg", "alt": "Un momento juntos al aire libre"}, {"src": "assets/images/Imagen_Hoja3_Sonriendo.jpeg", "alt": "Un recuerdo con mascarillas faciales"}, {"src": "assets/images/Imagen_Hoja3.jpeg", "alt": "Una foto divertida juntos"}]} ,
+  {"chapter": "CAPÍTULO IV", "title": "PEQUEÑOS DETALLES", "text": "A Veces No Son Los Grandes Momentos Los Que Más Se Quedan En El Corazón, Sino Esos Pequeños Detalles Que Parecen Simples, Pero Terminan Significándolo Todo. Una Mirada Tuya, Una Sonrisa, Tu Forma De Hablarme O Incluso Tu Manera De Estar Conmigo, Son Cosas Que Guardo Más De Lo Que Imaginas.\n\nContigo Entendí Que El Amor También Vive En Lo Más Pequeño: En Una Foto, En Un Video, En Un Instante Cualquiera Que Termina Volviéndose Especial Solo Porque Estás Tú. Y Eso Es Algo Que Valoro Muchísimo De Nosotros.\n\nMe Enamoran Esos Detalles Tuyos Que Quizás Ni Tú Misma Notas, Pero Que Para Mí Hacen Que Todo Se Sienta Más Bonito. Porque Al Final, Son Justamente Esos Pequeños Detalles Los Que Hacen Enorme Lo Que Siento Por Ti.", "photos": [{"src": "assets/images/HOJA4_DETALLES.webp", "alt": "Un recuerdo juntos"}], "video": "assets/videos/Hoja4_Detalles.mp4", "poster": "assets/videos/Hoja4_Detalles.jpg"}
 ];
 // Precargar las fotos para la llegada de la tercera hoja.
 const photoPreloads = pages.flatMap(p => p.photos || []).map(photo => {
@@ -73,8 +74,9 @@ function renderPage(){
   leaf.classList.toggle("memory-page", Boolean(p.photos?.length || p.video));
   leaf.classList.toggle("video-page", Boolean(p.video));
   leaf.classList.toggle("trio-page", p.photos?.length === 3);
+  leaf.classList.toggle("details-page", Boolean(p.video && p.photos?.length));
   leaf.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load();});
-  leaf.querySelectorAll(".memory-gallery,.memory-dedication,.memory-video").forEach(node=>node.remove());
+  leaf.querySelectorAll(".details-media,.memory-gallery,.memory-dedication,.memory-video").forEach(node=>node.remove());
   if(p.photos?.length){
     const gallery=document.createElement("div"); gallery.className="memory-gallery";
     if(p.photos.length===3) gallery.classList.add("memory-trio");
@@ -83,16 +85,21 @@ function renderPage(){
       const img=document.createElement("img"); img.src=photo.src; img.alt=photo.alt; img.decoding="async";
       frame.append(img); gallery.append(frame);
     });
-    const heart=document.createElement("span"); heart.className="memory-heart"; heart.textContent="♡"; heart.setAttribute("aria-hidden","true"); if(p.photos.length!==3) gallery.append(heart);
+    const heart=document.createElement("span"); heart.className="memory-heart"; heart.textContent="♡"; heart.setAttribute("aria-hidden","true"); if(p.photos.length!==3 && !p.video) gallery.append(heart);
     leaf.insertBefore(gallery,$("pageText"));
-    if(p.dedication){const dedication=document.createElement("div"); dedication.className="memory-dedication"; dedication.textContent=p.dedication; leaf.insertBefore(dedication,leaf.querySelector(".page-heart"));}
+    if(p.dedication && !p.video){const dedication=document.createElement("div"); dedication.className="memory-dedication"; dedication.textContent=p.dedication; leaf.insertBefore(dedication,leaf.querySelector(".page-heart"));}
   }
   if(p.video){
     const frame=document.createElement("figure");frame.className="memory-video";
     const video=document.createElement("video");
     video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.controls=true;video.preload="metadata";video.poster=p.poster;video.src=p.video;
     video.setAttribute("aria-label","Nuestro video juntos");
-    frame.append(video);leaf.insertBefore(frame,$("pageText"));
+    frame.append(video);
+    if(p.photos?.length){
+      const gallery=leaf.querySelector(".memory-gallery");
+      const media=document.createElement("div");media.className="details-media";
+      leaf.insertBefore(media,$("pageText"));media.append(frame,gallery);
+    }else{leaf.insertBefore(frame,$("pageText"));}
     if(p.dedication){const d=document.createElement("div");d.className="memory-dedication";d.textContent=p.dedication;leaf.insertBefore(d,leaf.querySelector(".page-heart"));}
     if(!reduced.matches && !experience.hidden) video.play().catch(()=>{});
   }
@@ -224,4 +231,4 @@ function syncCaptions(){
 function captionFrame(){syncCaptions();requestAnimationFrame(captionFrame);}
 requestAnimationFrame(captionFrame);
 $("home").addEventListener("click",syncCaptions);
-console.log("SorpresaDeNavidad V2.18");
+console.log("SorpresaDeNavidad V2.20");
