@@ -2,17 +2,101 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <title>Una Sorpresa Especial Para Ti</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Una Navidad Especial Para Ti</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
+    <!-- Decoración ambiental -->
+    <div id="particles" aria-hidden="true"></div>
+
+    <!-- Música de fondo -->
+    <audio id="backgroundMusic" loop preload="none">
+        <source src="assets/music/navidad.mp3"
+                type="audio/mpeg">
+    </audio>
+
+    <!-- Control de música -->
+    <button id="musicToggle"
+            class="music-toggle"
+            aria-label="Reproducir música"
+            hidden>
+        ♫
+    </button>
+
     <main id="app">
-        <h1>Sorpresa de Navidad 🎄</h1>
-        <p>Una sorpresa especial está en camino...</p>
+
+        <!-- Pantalla de bienvenida -->
+        <section id="welcome" class="screen">
+
+            <div class="decorative-frame"></div>
+
+            <div class="content">
+
+                <div class="heart">♡</div>
+
+                <span class="subtitle">
+                    DICIEMBRE · 2026
+                </span>
+
+                <h1>
+                    Una Navidad<br>
+                    especial para ti.
+                </h1>
+
+                <p class="phrase">
+                    Entre tantas luces, regalos y deseos,
+                    mi parte favorita de la Navidad
+                    siempre será compartirla contigo.
+                </p>
+
+                <button id="startButton"
+                        class="main-button">
+                    Comenzar →
+                </button>
+
+                <span class="signature">
+                    Hecho con amor, para ti
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Inicio de la experiencia -->
+        <section id="experience"
+                 class="screen" hidden>
+
+            <div class="decorative-frame"></div>
+
+            <div class="content">
+
+                <div class="heart">✧</div>
+
+                <span class="subtitle">
+                    NUESTRA NAVIDAD
+                </span>
+
+                <h2>Bienvenida, mi amor.</h2>
+
+                <p class="phrase">
+                    Esto es solo el comienzo
+                    de algo especial.
+                </p>
+
+                <!-- Aquí agregaremos las sorpresas -->
+
+            </div>
+
+        </section>
+
     </main>
 
     <script src="js/main.js" defer></script>
