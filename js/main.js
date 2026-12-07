@@ -12,7 +12,7 @@ const SHEET_TIME = 0.65;
 const pages = [
   {chapter:"I",title:"Mi Rosita Hermosa",text:"Hay momentos que se convierten en recuerdos y personas que se convierten en hogar y realmente contigo es el lugar donde siempre quiero estar."},
   {chapter:"II",title:"AMOR",text:"Este libro apenas es el comienzo de ello Y Todavía nos quedan muchas páginas por escribir juntos Te Amo."},
-  {chapter:"CAPÍTULO I",title:"Nuestros primeros capítulos",text:"Éramos dos niños con un mundo por descubrir, sin imaginar que algún día nuestros caminos se encontrarían para escribir una historia juntos.",dedication:"Antes de conocernos, la vida ya estaba escribiendo nuestras primeras páginas.",photos:[{src:"assets/images/Imagen_Hoja1_Yo.jpeg",alt:"Fotografía de Kevin de pequeño"},{src:"assets/images/Imagen_Hoja1_Rosita.jpeg",alt:"Fotografía de Rosa de pequeña"}]}
+  {chapter:"CAPÍTULO I",title:"Nuestro Inicio ",text:"Éramos Dos Niños Con Un Mundo Por Descubrir, Sin Imaginar Que Algún Día Nuestros Caminos Se Encontrarían Para Escribir Una Historia Juntos. Nunca Imagine El Conocerte Pero Me Alegro Mucho De Haberlo Hecho",photos:[{src:"assets/images/Imagen_Hoja1_Yo.jpeg",alt:"Fotografía de Kevin de pequeño"},{src:"assets/images/Imagen_Hoja1_Rosita.jpeg",alt:"Fotografía de Rosa de pequeña"}]}
 ];
 // Precargar las fotos para la llegada de la tercera hoja.
 const photoPreloads = pages.flatMap(p => p.photos || []).map(photo => {
