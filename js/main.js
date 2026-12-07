@@ -8,8 +8,8 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const SECOND_NOTE = 11;
 const INTRO_END = 16;
 const pages = [
-  {chapter:"NOTA I",title:"Nuestra historia",text:"Hay momentos que se convierten en recuerdos y personas que se convierten en hogar. Tú eres mi lugar favorito."},
-  {chapter:"NOTA II",title:"Para ti",text:"Este libro apenas comienza. Todavía nos quedan muchas páginas por escribir juntos."},
+  {chapter:"I",title:"Mi Rosita Hermosa",text:"Hay momentos que se convierten en recuerdos y personas que se convierten en hogar y realmente contigo es el lugar donde siempre quiero estar."},
+  {chapter:"II",title:"AMOR",text:"Este libro apenas es el comienzo de ello Y Todavía nos quedan muchas páginas por escribir juntos Te Amo."},
   {chapter:"CAPÍTULO I",title:"Nuestros momentos",text:"Aquí guardaremos nuestras fotografías y todos esos pequeños momentos que hacen especial nuestra historia."}
 ];
 let current = 0, busy = false, touchX = null, turning = false;
