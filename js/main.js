@@ -7,7 +7,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 // Tiempos absolutos de la canción (segundos). Ajustables a oído.
 const FIRST_NOTE = 6;
 const SECOND_NOTE = 10.75;
-const INTRO_END = 15.5;
+const INTRO_END = 15.9;
 const SHEET_TIME = 0.65;
 const pages = [
   {chapter:"I",title:"Mi Rosita Hermosa",text:"Hay momentos que se convierten en recuerdos y personas que se convierten en hogar y realmente contigo es el lugar donde siempre quiero estar."},
@@ -15,26 +15,43 @@ const pages = [
   {chapter:"CAPÍTULO I",title:"Nuestros momentos",text:"Aquí guardaremos nuestras fotografías y todos esos pequeños momentos que hacen especial nuestra historia."}
 ];
 let current = 0, busy = false, touchX = null, turning = false;
-let intro = false, introTimer = null, audioFailed = false, startedAt = 0, session = 0;
+let intro = false, introTimer = null, audioFailed = false, session = 0;
 const nav = document.querySelector(".page-nav");
-function stopIntro(){ clearInterval(introTimer); introTimer=null; intro=false; nav.style.visibility=""; $("home").style.visibility=""; }
-function clock(){return audioFailed ? (performance.now()-startedAt)/1000 : music.currentTime;}
+function stopIntro(){ cancelAnimationFrame(introTimer); introTimer=null; intro=false; nav.style.visibility=""; $("home").style.visibility=""; }
+function clock(){return music.currentTime;}
+const clamp01 = n => Math.max(0,Math.min(1,n));
+const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+async function until(seconds){while(clock()<seconds) await frame();}
+// La animación nunca avanza por su propio reloj: se muestrea desde el MP3.
+function track(el, keyframes, from, to, easing="linear"){
+  if(reduced.matches) return null;
+  const a=el.animate(keyframes,{duration:(to-from)*1000,easing,fill:"both"});
+  a.pause(); a.currentTime=0;
+  return {a,from,to};
+}
+function sample(tracks,t=clock()){
+  for(const tr of tracks.filter(Boolean)) tr.a.currentTime=clamp01((t-tr.from)/(tr.to-tr.from))*(tr.to-tr.from)*1000;
+}
+async function runTracks(tracks,end){
+  do{sample(tracks); if(clock()>=end)break; await frame();}while(true);
+  sample(tracks,end);
+}
+function cancelTracks(tracks){for(const tr of tracks.filter(Boolean))tr.a.cancel();}
 function syncIntro(){
   if(!intro || experience.hidden || turning) return;
-  const t=clock();
-  const target=t>=INTRO_END-(reduced.matches?0:SHEET_TIME)?2:t>=SECOND_NOTE?1:0;
+  const t=clock(), lead=reduced.matches?0:SHEET_TIME;
+  const target=t>=INTRO_END-lead?2:t>=SECOND_NOTE-lead?1:0;
   if(current!==target) changePage(target);
   if(t>=INTRO_END && current===2 && !turning){stopIntro();updateNavigation();syncCaptions();}
 }
 function beginIntro(){
   intro=true; current=0; nav.style.visibility="hidden"; $("home").style.visibility="hidden";
-  renderPage(); syncIntro();
-  if(intro) introTimer=setInterval(syncIntro,25);
+  renderPage();
+  const tick=()=>{if(!intro)return;syncIntro();if(intro)introTimer=requestAnimationFrame(tick);};
+  tick();
 }
-const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
-async function until(seconds){while(clock()<seconds) await delay(20);}
 function updateMusic(){toggle.textContent=music.paused?"♫":"Ⅱ";toggle.setAttribute("aria-label",music.paused?"Reproducir música":"Pausar música");}
-async function playMusic(){const token=session;try{await music.play();if(token===session)audioFailed=false;}catch(e){if(token===session){if(!audioFailed)startedAt=performance.now()-music.currentTime*1000;audioFailed=true;}console.info("Audio pendiente o no disponible:",e.message);}updateMusic();}
+async function playMusic(){const token=session;try{await music.play();if(token===session)audioFailed=false;updateMusic();return true;}catch(e){if(token===session)audioFailed=true;console.info("Audio no disponible:",e.message);updateMusic();return false;}}
 music.volume=.5;music.addEventListener("play",updateMusic);music.addEventListener("pause",updateMusic);
 toggle.addEventListener("click",()=>music.paused?playMusic():music.pause());
 for(let i=0;i<22;i++){const m=document.createElement("span");m.className="mote";m.textContent="✦";m.style.left=`${Math.random()*100}%`;m.style.top=`${Math.random()*100}%`;m.style.animationDelay=`${Math.random()*5}s`;$("motes").append(m);}
@@ -72,30 +89,62 @@ function changePage(target){
     if(intro) syncIntro();
     updateNavigation();
   }
+  if(intro && old.getAnimations && el.getAnimations){
+    const animations=[...old.getAnimations(),...el.getAnimations()];
+    if(animations.length){
+      animations.forEach(a=>a.pause());
+      const tick=()=>{
+        const end=target===2?INTRO_END:SECOND_NOTE;
+        const progress=clamp01((clock()-(end-SHEET_TIME))/SHEET_TIME);
+        animations.forEach(a=>{a.currentTime=progress*SHEET_TIME*1000;});
+        if(progress>=1){finish();return;}
+        requestAnimationFrame(tick);
+      };
+      tick();return;
+    }
+  }
   old.addEventListener("animationend",finish,{once:true});
   setTimeout(finish,750);
 }
 start.addEventListener("click",async()=>{
   if(busy)return;
   busy=true;start.disabled=true;session++;audioFailed=false;
-  startedAt=performance.now();music.currentTime=0;playMusic();
-  scene.classList.add("zoom");
-  await until(2.5);
-  welcome.hidden=true;opening.hidden=false;toggle.hidden=false;
-  opening.classList.add("opening-arrive");
-  await until(2.65);
-  book.classList.add("open");
-  await until(FIRST_NOTE);
-  // Superponer escenas para que la primera hoja nazca del libro abierto.
-  opening.classList.remove("opening-arrive");
-  opening.classList.add("opening-depart");
-  experience.classList.add("reader-arrive");
-  experience.hidden=false;
-  beginIntro();
-  await delay(reduced.matches?0:700);
-  opening.hidden=true;opening.classList.remove("opening-depart");
-  experience.classList.remove("reader-arrive");
-  $("page").focus({preventScroll:true});busy=false;
+  music.currentTime=0;
+  if(!await playMusic()){
+    busy=false;start.disabled=false;
+    alert("No se pudo iniciar la música. Comprueba tu conexión y vuelve a presionar Comenzar.");return;
+  }
+  toggle.hidden=false;
+  const copy=$("coverCopy"), motes=$("motes");
+  const zoomTracks=[
+    track(scene,[{transform:"scale(1)"},{transform:"scale(2.65)"}],0,2.5,"cubic-bezier(.65,0,.25,1)"),
+    track(copy,[{opacity:1},{opacity:0}],0,.5,"ease"),
+    track(motes,[{opacity:1},{opacity:0}],0,.5,"ease")
+  ];
+  await runTracks(zoomTracks,2.5);
+  welcome.hidden=true;cancelTracks(zoomTracks);opening.hidden=false;
+  const stage=opening.querySelector(".book-stage"), cover=book.querySelector(".book-cover"), caption=opening.querySelector(".opening-caption");
+  const openTracks=[
+    track(stage,[{opacity:0,transform:"scale(.94) translateY(10px)"},{opacity:1,transform:"none"}],2.5,3.05,"ease-out"),
+    track(book,[{transform:"rotateX(17deg) rotateZ(-5deg)"},{transform:"translateX(45%) rotateX(9deg)"}],2.65,5.3,"ease"),
+    track(cover,[{transform:"translateZ(3px) rotateY(0deg)"},{transform:"translateZ(3px) rotateY(-168deg)"}],2.65,5.3,"cubic-bezier(.5,.05,.2,1)")
+  ];
+  await runTracks(openTracks,5.3);
+  book.classList.add("open");cancelTracks(openTracks);
+  const from=opening.querySelector(".first-page").getBoundingClientRect();
+  opening.classList.add("opening-bridge");experience.classList.add("reader-bridge");experience.hidden=false;
+  intro=true;current=0;nav.style.visibility="hidden";$("home").style.visibility="hidden";renderPage();
+  const leaf=$("page"),to=leaf.getBoundingClientRect();
+  const dx=from.left-to.left,dy=from.top-to.top,sx=to.width?from.width/to.width:1,sy=to.height?from.height/to.height:1;
+  const bridgeTracks=[
+    track(leaf,[{transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,opacity:0},{transform:`translate(${dx*.82}px,${dy*.82}px) scale(${sx+(1-sx)*.18},${sy+(1-sy)*.18})`,opacity:1,offset:.22},{transform:"translate(0,0) scale(1)",opacity:1}],5.3,FIRST_NOTE,"cubic-bezier(.25,.65,.25,1)"),
+    track(stage,[{opacity:1},{opacity:0}],5.3,FIRST_NOTE),
+    track(caption,[{opacity:1},{opacity:0}],5.3,FIRST_NOTE)
+  ];
+  if(reduced.matches) experience.hidden=true;
+  await runTracks(bridgeTracks,FIRST_NOTE);
+  opening.hidden=true;opening.classList.remove("opening-bridge");experience.hidden=false;experience.classList.remove("reader-bridge");cancelTracks(bridgeTracks);
+  beginIntro();leaf.focus({preventScroll:true});busy=false;
 });
 function move(n){if(intro||busy||turning||experience.hidden)return;const next=current+n;if(next>=0&&next<pages.length){changePage(next);}}
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));
@@ -115,18 +164,23 @@ fetch("assets/music/subtitles.json?v=2.6")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => { cues = data.filter(c => Number.isFinite(c.start) && Number.isFinite(c.end) && c.end > c.start && typeof c.text === "string").sort((a,b)=>a.start-b.start); syncCaptions(); })
   .catch(e => console.warn("Subtítulos no disponibles:", e));
+function updateCaptionMotion(cue,t){
+  const progress=cue&&!reduced.matches?clamp01((t-cue.start)/.45):1;
+  captionLine.style.opacity=String(progress);captionLine.style.transform=`translateY(${4*(1-progress)}px)`;
+}
 function syncCaptions(){
   const t = music.currentTime;
   const cue = !experience.hidden && !intro && t >= INTRO_END && !audioFailed
     ? cues.find(c => t >= c.start && t < c.end) || null : null;
-  if(cue === shownCue) return;
+  if(cue === shownCue) { updateCaptionMotion(cue,t); return; }
   shownCue = cue;
   captions.hidden = !cue;
   captionLine.textContent = cue ? cue.text : "";
-  if(cue && !reduced.matches && captionLine.animate) captionLine.animate([{opacity:0,transform:"translateY(4px)"},{opacity:1,transform:"translateY(0)"}],{duration:450,easing:"ease-out"});
+  updateCaptionMotion(cue,t);
 }
 ["timeupdate","seeked","play","pause","ended"].forEach(e=>music.addEventListener(e,syncCaptions));
 // También observa el desbloqueo al terminar de deslizar la tercera hoja.
-setInterval(syncCaptions,100);
+function captionFrame(){syncCaptions();requestAnimationFrame(captionFrame);}
+requestAnimationFrame(captionFrame);
 $("home").addEventListener("click",syncCaptions);
-console.log("SorpresaDeNavidad V2.9");
+console.log("SorpresaDeNavidad V2.11");
