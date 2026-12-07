@@ -101,3 +101,17 @@
 .memory-trio .memory-photo::after { display:none; }
 .trio-page .page-heart { color:#852d39; font-size:26px; }
 @media(max-width:600px){.page.trio-page{padding:24px 13px 18px;gap:13px}.memory-gallery.memory-trio{gap:5px;padding:15px 4px 12px}.memory-trio .memory-photo{padding:4px 4px 7px}.memory-trio .memory-photo::before{height:17px;top:-8px;line-height:17px;font-size:13px}}
+
+/* V2.20 — pequeños detalles: video y foto en un mismo collage. */
+.page.details-page{gap:15px;padding:26px 24px 23px}
+.details-media{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:14px;width:100%;max-width:470px;padding:20px 4px 10px;margin:0 auto}
+.details-media .memory-video,.details-media .memory-photo{width:100%;margin:0;padding:6px 6px 10px;background:#fff0d2;border:1px solid #c9a66c;border-radius:4px;box-shadow:0 5px 13px #693d2a55}
+.details-media .memory-video{transform:rotate(-2deg);position:relative;z-index:2}
+.details-media .memory-gallery{display:block;padding:0;width:100%;max-width:none;min-width:0}
+.details-media .memory-photo{transform:rotate(4deg)}
+.details-media .memory-video video,.details-media .video-poster,.details-media .memory-photo img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#291617}
+.details-media .memory-video::before,.details-media .memory-photo::before{content:"♡";width:43%;height:22px;top:-11px;left:28%;clip-path:none;transform:rotate(-5deg);z-index:3;color:#792c36;background:#dfc091ed;text-align:center;line-height:22px;font-size:17px;pointer-events:none}
+.details-media .memory-photo::before{content:"";background:repeating-linear-gradient(90deg,#9e414c88 0 6px,#f3d9baaa 6px 12px),repeating-linear-gradient(0deg,#9e414c88 0 6px,#f3d9baaa 6px 12px)}
+.details-media .memory-video::after,.details-media .memory-photo::after{display:none}
+.details-page .page-heart{color:#852d39;font-size:26px}
+@media(max-width:600px){.page.details-page{padding:22px 12px 18px;gap:12px}.details-media{gap:8px;padding:15px 2px 8px}.details-media .memory-video,.details-media .memory-photo{padding:4px 4px 7px}.details-media .memory-video::before,.details-media .memory-photo::before{height:17px;top:-8px;line-height:17px;font-size:13px}}
