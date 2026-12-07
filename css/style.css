@@ -12,3 +12,6 @@
 @keyframes sheetBackward{0%{transform:translateX(0) rotate(0);opacity:1}55%{opacity:1}100%{transform:translateX(108%) rotate(5deg);opacity:0}}
 @keyframes revealForward{from{transform:translateX(7px);filter:brightness(.89)}to{transform:none;filter:brightness(1)}}
 @keyframes revealBackward{from{transform:translateX(-7px);filter:brightness(.89)}to{transform:none;filter:brightness(1)}}
+
+/* V2.6: subtítulos cálidos debajo de los controles */
+.song-captions{position:relative;margin:22px auto 0;max-width:540px;padding:8px 12px;color:#f9e4c5;text-align:center;min-height:92px}.caption-ornament{font-size:12px;color:#d8ad75;letter-spacing:2px}.song-line{font-size:clamp(16px,3.5vw,22px);font-style:italic;line-height:1.5;margin:8px 0;text-shadow:0 2px 8px #16090a}.song-captions small{font:10px Arial,sans-serif;letter-spacing:1px;color:#d8ad75}
