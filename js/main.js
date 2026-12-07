@@ -19,7 +19,12 @@ function stopIntro(){ clearInterval(introTimer); introTimer=null; intro=false; n
 function syncIntro(){
   if(!intro || experience.hidden) return;
   const t = audioFailed ? (performance.now()-startedAt)/1000 : music.currentTime;
-  if(t>=INTRO_END){ if(current!==1) changePage(1); stopIntro(); updateNavigation(); return; }
+  if(t>=INTRO_END){
+    if(turning) return;
+    if(current!==2) { changePage(2); }
+    if(!turning) { stopIntro(); updateNavigation(); }
+    return;
+  }
   const target=t>=SECOND_NOTE?1:0;
   if(current!==target) changePage(target);
 }
@@ -64,7 +69,9 @@ function changePage(target){
   function finish(){
     if(finished)return; finished=true; old.remove();
     el.classList.remove("reveal-forward","reveal-backward");
-    turning=false; updateNavigation();
+    turning=false;
+    if(intro && current===2) stopIntro();
+    updateNavigation();
   }
   old.addEventListener("animationend",finish,{once:true});
   setTimeout(finish,750);
@@ -75,4 +82,31 @@ $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("cli
 $("page").addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX;},{passive:true});$("page").addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>45)move(dx<0?1:-1);},{passive:true});
 document.addEventListener("keydown",e=>{if(!experience.hidden){if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);}});
 $("home").addEventListener("click",()=>{if(busy||turning)return;session++;stopIntro();music.pause();music.currentTime=0;experience.hidden=true;opening.hidden=true;toggle.hidden=true;book.classList.remove("open");scene.classList.remove("zoom");welcome.hidden=false;start.disabled=false;start.focus();});
-console.log("SorpresaDeNavidad V2.4");
+// V2.6: subtítulos independientes del libro.
+// El JSON contiene ejemplos originales, no una traducción de la canción.
+const captions = document.createElement("aside");
+captions.className = "song-captions";
+captions.hidden = true;
+captions.innerHTML = '<div class="caption-ornament" aria-hidden="true">──── ♫ ────</div><p class="song-line"></p><small>Home · Edith Whiskers</small>';
+document.querySelector(".reader").append(captions);
+const captionLine = captions.querySelector(".song-line");
+let cues = [], shownCue = null;
+fetch("assets/music/subtitles.json?v=2.6")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => { cues = data.filter(c => Number.isFinite(c.start) && Number.isFinite(c.end) && c.end > c.start && typeof c.text === "string").sort((a,b)=>a.start-b.start); syncCaptions(); })
+  .catch(e => console.warn("Subtítulos no disponibles:", e));
+function syncCaptions(){
+  const t = music.currentTime;
+  const cue = !experience.hidden && !intro && t >= INTRO_END && !audioFailed
+    ? cues.find(c => t >= c.start && t < c.end) || null : null;
+  if(cue === shownCue) return;
+  shownCue = cue;
+  captions.hidden = !cue;
+  captionLine.textContent = cue ? cue.text : "";
+  if(cue && !reduced.matches && captionLine.animate) captionLine.animate([{opacity:0,transform:"translateY(4px)"},{opacity:1,transform:"translateY(0)"}],{duration:450,easing:"ease-out"});
+}
+["timeupdate","seeked","play","pause","ended"].forEach(e=>music.addEventListener(e,syncCaptions));
+// También observa el desbloqueo al terminar de deslizar la tercera hoja.
+setInterval(syncCaptions,100);
+$("home").addEventListener("click",syncCaptions);
+console.log("SorpresaDeNavidad V2.6");
