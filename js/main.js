@@ -10,9 +10,9 @@ const SECOND_NOTE = 10.75;
 const INTRO_END = 15.9;
 const SHEET_TIME = 0.65;
 const pages = [
-  {chapter:"I",title:"Mi Rosita Hermosa",text:"Hay momentos que se convierten en recuerdos y personas que se convierten en hogar y realmente contigo es el lugar donde siempre quiero estar."},
-  {chapter:"II",title:"AMOR",text:"Este libro apenas es el comienzo de ello Y Todavía nos quedan muchas páginas por escribir juntos Te Amo."},
-  {chapter:"CAPÍTULO I",title:"Nuestro Inicio ",text:"Éramos Dos Niños Con Un Mundo Por Descubrir, Sin Imaginar Que Algún Día Nuestros Caminos Se Encontrarían Para Escribir Una Historia Juntos. Nunca Imagine El Conocerte Pero Me Alegro Mucho De Haberlo Hecho",photos:[{src:"assets/images/Imagen_Hoja1_Yo.jpeg",alt:"Fotografía de Kevin de pequeño"},{src:"assets/images/Imagen_Hoja1_Rosita.jpeg",alt:"Fotografía de Rosa de pequeña"}]}
+  {chapter:"I",title:"MI ROSITA HERMOSA",text:"Hay Momentos Que Se Convierten En Recuerdos Y Personas Que Se Convierten En Hogar Y Realmente Contigo Es El Lugar Donde Siempre Quiero Estar."},
+  {chapter:"II",title:"AMOR",text:"Este Libro Apenas Es El Comienzo De Ello Y Todavía Nos Quedan Muchas Páginas Por Escribir Juntos Te Amo."},
+  {chapter:"CAPÍTULO I",title:"NESTRO INICIO",text:"Éramos Dos Niños Con Un Mundo Por Descubrir, Sin Imaginar Que Algún Día Nuestros Caminos Se Encontrarían Para Escribir Una Historia Juntos. Nunca Imagine El Conocerte Pero Me Alegro Mucho De Haberlo Hecho",photos:[{src:"assets/images/Imagen_Hoja1_Yo.jpeg",alt:"Fotografía de Kevin de pequeño"},{src:"assets/images/Imagen_Hoja1_Rosita.jpeg",alt:"Fotografía de Rosa de pequeña"}]}
 ];
 // Precargar las fotos para la llegada de la tercera hoja.
 const photoPreloads = pages.flatMap(p => p.photos || []).map(photo => {
