@@ -78,3 +78,11 @@
 .memory-dedication{font-size:clamp(12px,2.3vw,15px);line-height:1.4;border-top:1px solid #b58a4d88;padding:10px 8px 0;width:90%;color:#79502c}
 .memory-page .page-heart{font-size:20px;line-height:1}
 @media(max-width:600px){.page.memory-page{padding:20px 12px 16px;gap:10px}.memory-gallery{gap:9px;padding:8px 3px 15px}.memory-photo{padding:4px}.memory-photo img{height:clamp(125px,24vh,190px)}.memory-page h2{font-size:clamp(23px,6vw,32px)}.memory-heart{width:32px;height:32px;font-size:20px}.memory-page p{font-size:15px}}
+
+/* V2.16 — recuerdo en movimiento */
+.page.video-page{gap:10px;padding:22px 24px 18px}
+.memory-video{position:relative;margin:4px auto 7px;padding:7px;background:#fff0d2;border:1px solid #bd9455;border-radius:4px;box-shadow:0 6px 17px #693d2a55;width:min(100%,220px,calc(42vh * 9 / 16 + 16px));}
+.memory-video video,.memory-video .video-poster{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#291617;border-radius:2px}
+.memory-video::before,.memory-video::after{content:"";position:absolute;z-index:2;width:17px;height:17px;background:linear-gradient(135deg,#fce4a4,#b48039);clip-path:polygon(0 0,100% 0,0 100%);top:-2px;left:-2px;pointer-events:none}
+.memory-video::after{top:auto;left:auto;bottom:-2px;right:-2px;transform:rotate(180deg)}
+@media(max-width:600px){.page.video-page{padding:18px 12px;gap:9px}.memory-video{width:min(100%,210px,calc(39vh * 9 / 16 + 16px));padding:5px}}
