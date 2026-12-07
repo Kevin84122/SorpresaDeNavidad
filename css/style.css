@@ -1,4 +1,12 @@
-/* Configuración general */
+/* Variables generales */
+:root {
+    --gold: #e9c48b;
+    --cream: #fff0d8;
+    --text: #ead6cb;
+    --dark: #260e18;
+}
+
+/* Configuración base */
 * {
     margin: 0;
     padding: 0;
@@ -10,40 +18,253 @@ html {
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #081c15;
-    color: #ffffff;
     min-height: 100vh;
+    background: var(--dark);
+    color: var(--cream);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
 }
 
-/* Contenedor principal */
-#app {
+[hidden] {
+    display: none !important;
+}
+
+/* Pantallas principales */
+.screen {
+    position: relative;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 20px;
+    padding: 45px 30px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 80%,
+            #78363c 0%,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at top left,
+            #5b3325,
+            transparent 55%
+        ),
+        linear-gradient(
+            140deg,
+            #260e18,
+            #39151f 65%,
+            #1e1019
+        );
 }
 
-h1 {
-    color: #ffd700;
-    font-size: 2.5rem;
-    margin-bottom: 20px;
+/* Marco dorado */
+.decorative-frame {
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(233, 196, 139, 0.3);
+    border-radius: 12px;
+    pointer-events: none;
 }
 
-p {
-    font-size: 1.2rem;
+/* Contenido */
+.content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+    animation: appear 1.5s ease both;
 }
 
-/* Adaptación para dispositivos móviles */
-@media (max-width: 600px) {
-    h1 {
-        font-size: 1.8rem;
+.heart {
+    font-size: 55px;
+    color: var(--gold);
+    margin-bottom: 25px;
+    text-shadow: 0 0 25px #e9c48b50;
+}
+
+.subtitle {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+/* Títulos */
+h1, h2 {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    color: var(--cream);
+}
+
+/* Frase romántica */
+.phrase {
+    max-width: 440px;
+    margin: 0 auto;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--text);
+}
+
+/* Botón principal */
+.main-button {
+    margin-top: 35px;
+    padding: 16px 45px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        120deg,
+        #f3d8a0,
+        #c69a54
+    );
+
+    color: #3b1e21;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 30px #e8be5c30;
+    transition: all 0.3s ease;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 35px #e8be5c65;
+}
+
+.main-button:active {
+    transform: scale(0.96);
+}
+
+/* Firma inferior */
+.signature {
+    display: block;
+    margin-top: 35px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #d4ab8d;
+}
+
+/* Partículas decorativas */
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    color: var(--gold);
+    animation: twinkle ease-in-out infinite alternate;
+}
+
+/* Control de música */
+.music-toggle {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 10;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: #260e18cc;
+    color: var(--gold);
+
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* Transición entre pantallas */
+.fade-out {
+    animation: disappear 0.7s ease forwards;
+}
+
+.fade-in {
+    animation: appear 1.2s ease both;
+}
+
+/* Animaciones */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
     }
 
-    p {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes disappear {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.15;
+    }
+
+    to {
+        opacity: 0.85;
+    }
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 40px 25px;
+    }
+
+    .decorative-frame {
+        inset: 12px;
+    }
+
+    .heart {
+        font-size: 45px;
+    }
+
+    .phrase {
         font-size: 1rem;
+    }
+
+    .subtitle {
+        letter-spacing: 3px;
+    }
+
+    .music-toggle {
+        top: 22px;
+        right: 22px;
+    }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
