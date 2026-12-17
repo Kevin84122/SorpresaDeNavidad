@@ -170,3 +170,13 @@
 .final-page .memory-video video[hidden]{display:none!important}
 .final-page .final-still{display:block;width:100%;aspect-ratio:9/16;object-fit:contain}
 .final-page #pageText:empty{display:none}
+
+/* V2.31: navegación exclusiva mediante botones y lectura vertical. */
+html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+#welcome, #opening, #experience { max-width: 100%; min-width: 0; }
+#experience { touch-action: pan-y pinch-zoom; }
+#experience .page { touch-action: pan-y pinch-zoom; min-width: 0; max-width: 100%; }
+#experience .reader { min-width: 0; max-width: 100%; }
+#experience .page-nav > * { min-width: 0; }
+#experience #pageText, #experience #pageTitle { overflow-wrap: anywhere; max-width: 100%; }
