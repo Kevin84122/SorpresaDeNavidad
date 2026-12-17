@@ -127,3 +127,19 @@
 .travel-media>.memory-photo:first-child::before{content:"♡";background:#dfc091ed}
 .travel-media>.memory-photo:first-child::after{display:block;content:"✧";background:none;clip-path:none;position:absolute;top:auto;left:0;right:0;bottom:1px;width:100%;height:18px;transform:none;color:#9b6c39;text-align:center;font-size:16px}
 @media(max-width:600px){.details-media.travel-media{gap:18px 9px;padding:12px 3px 8px}.travel-media>.memory-photo:first-child{width:70%}.travel-media>.memory-photo:first-child img{max-height:230px}.page.travel-page{gap:12px}}
+
+/* V2.23: Mis sueños a tu lado */
+.page.dreams-page{gap:16px}
+.dreams-gallery{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);max-width:470px;gap:8px;padding:22px 8px 32px;align-items:center;isolation:isolate}
+.dreams-gallery .memory-photo{padding:6px 6px 12px;transform:rotate(-5deg);z-index:1}
+.dreams-gallery .memory-photo:nth-child(2){transform:translate(-3px,20px) rotate(6deg);z-index:2}
+.dreams-gallery .memory-photo img{width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#f3dfb7}
+.dreams-gallery .memory-photo::before{content:"♡";width:40%;height:22px;top:-11px;left:30%;clip-path:none;transform:rotate(-6deg);background:#dfc091ed;color:#792c36;text-align:center;line-height:22px;box-shadow:0 2px 3px #57301822;z-index:3}
+.dreams-gallery .memory-photo:nth-child(2)::before{transform:rotate(5deg)}
+.dreams-gallery .memory-photo::after{width:16px;height:16px}
+.dreams-gallery .memory-heart{bottom:17px;z-index:4;width:46px;height:46px;color:#e8b5a5;background:radial-gradient(circle,#8b3740,#58121e);border:3px double #b46b60;box-shadow:0 3px 7px #6a392c88,inset 0 0 6px #471019;font-size:27px}
+.dreams-gallery::before,.dreams-gallery::after{position:absolute;content:"❧";color:#a77d40;line-height:1;font-size:40px;pointer-events:none;z-index:0}
+.dreams-gallery::before{left:0;bottom:10px;transform:rotate(-28deg)}
+.dreams-gallery::after{right:1px;top:1px;transform:rotate(152deg)}
+.dreams-ending{font-size:1.13em;color:#742d36;font-weight:600}
+@media(max-width:600px){.page.dreams-page{gap:12px}.dreams-gallery{gap:6px;padding:16px 4px 27px}.dreams-gallery .memory-photo{padding:4px 4px 8px}.dreams-gallery .memory-photo:nth-child(2){transform:translate(-1px,12px) rotate(5deg)}.dreams-gallery .memory-photo::before{height:17px;top:-8px;line-height:17px;font-size:13px}.dreams-gallery .memory-heart{width:36px;height:36px;bottom:12px;font-size:21px}}
