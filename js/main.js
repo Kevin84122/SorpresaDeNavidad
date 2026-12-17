@@ -25,7 +25,7 @@ const pages = [
 const photoPreloads = pages.flatMap(p => p.photos || []).map(photo => {
   const img = new Image(); img.src = photo.src; return img;
 });
-let current = 0, busy = false, touchX = null, turning = false;
+let current = 0, busy = false, turning = false;
 let intro = false, introTimer = null, audioFailed = false, session = 0;
 const nav = document.querySelector(".page-nav");
 function stopIntro(){ cancelAnimationFrame(introTimer); introTimer=null; intro=false; nav.style.visibility=""; $("home").style.visibility=""; }
@@ -253,8 +253,6 @@ function move(n){
   requestAnimationFrame(()=>resetReaderScroll());
 }
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));
-$("page").addEventListener("touchstart",e=>{touchX=e.target.closest("video")?null:e.changedTouches[0].clientX;},{passive:true});$("page").addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>45)move(dx<0?1:-1);},{passive:true});
-document.addEventListener("keydown",e=>{if(!experience.hidden && !e.target.closest?.("video")){if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);}});
 $("home").addEventListener("click",()=>{if(busy||turning)return;$("page").querySelectorAll("video").forEach(v=>v.pause());session++;stopIntro();music.pause();music.currentTime=0;experience.hidden=true;opening.hidden=true;toggle.hidden=true;book.classList.remove("open");scene.classList.remove("zoom");welcome.hidden=false;start.disabled=false;start.focus();});
 // V2.6: subtítulos independientes del libro.
 // El JSON contiene ejemplos originales, no una traducción de la canción.
