@@ -181,72 +181,29 @@ html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
 #experience .page-nav > * { min-width: 0; }
 #experience #pageText, #experience #pageTitle { overflow-wrap: anywhere; max-width: 100%; }
 
-/* V2.33 — ambiente de portada, sin modificar la escena ni su cronómetro. */
-#welcome .scene > .art { z-index: 0; }
-#welcome .scene > .cover-copy { z-index: 2; }
-#welcome .scene > .motes { z-index: 3; }
-#welcome .scene::before,
-#welcome .scene::after {
-  content: ""; position: absolute; pointer-events: none; z-index: 1;
-  transition: opacity .35s ease;
-}
-/* Luz localizada de la chimenea y de la vela; no cambia la imagen original. */
+/* V2.34: luz ambiental localizada; no altera geometría ni animaciones de apertura. */
+#welcome .scene > .art {z-index:0}
+#welcome .scene > .cover-copy {z-index:2}
+#welcome .scene > .motes {z-index:3}
+#welcome .scene::before, #welcome .scene::after {content:"";position:absolute;inset:0;pointer-events:none;z-index:1;transition:opacity .25s ease}
+/* Chimenea (derecha) y vela (abajo a la izquierda). */
 #welcome .scene::before {
-  inset: 0;
-  background:
-    radial-gradient(ellipse 19% 23% at 88% 28%, #ffae3b48, #f47d1718 45%, transparent 85%),
-    radial-gradient(ellipse 11% 13% at 8% 67%, #ffd38445, transparent 90%),
-    radial-gradient(ellipse 11% 10% at 87% 49%, #ffb75d22, transparent 90%);
-  mix-blend-mode: screen;
-  animation: portada-fuego 4.7s ease-in-out infinite;
+ background:radial-gradient(ellipse 17% 20% at 87% 35%,rgba(255,168,49,.65),rgba(255,104,12,.23) 48%,transparent 95%),radial-gradient(ellipse 12% 17% at 10% 73%,rgba(255,217,137,.68),rgba(255,143,38,.19) 50%,transparent 100%),radial-gradient(ellipse 13% 14% at 88% 59%,rgba(255,195,102,.28),transparent 100%);
+ animation:coverFire234 2.8s ease-in-out infinite;
 }
-/* Vapor tenue, localizado sobre la taza, con bordes suaves. */
-#welcome .scene::after {
-  left: 14%; top: 34%; width: 13%; height: 24%;
-  background:
-    radial-gradient(ellipse 18% 29% at 46% 77%, #fff1d73b, transparent 95%),
-    radial-gradient(ellipse 22% 25% at 65% 52%, #fff1d730, transparent 95%),
-    radial-gradient(ellipse 26% 23% at 43% 25%, #fff1d722, transparent 95%);
-  filter: blur(2px); transform-origin: 50% 100%;
-  animation: portada-vapor 6s ease-in-out infinite;
-}
-#welcome .motes::before {
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:
-    radial-gradient(circle at 5% 3%, #fff6cbbd 0, #ffd78066 3px, transparent 10px),
-    radial-gradient(circle at 95% 3%, #fff6cbbd 0, #ffd78066 3px, transparent 10px),
-    radial-gradient(circle at 50% 97%, #fff6cbbd 0, #ffd78066 3px, transparent 12px);
-  animation: portada-marco 7s ease-in-out infinite;
-}
-#welcome .mote { animation: portada-polvo 6s ease-in-out infinite; }
-#welcome .mote:nth-child(3n) { font-size: 6px; animation-duration: 8s; }
-#welcome .mote:nth-child(3n + 1) { font-size: 11px; animation-duration: 5s; }
-#welcome .heart { animation: portada-latido 3.8s ease-in-out infinite; }
-/* Apaga los efectos superpuestos al iniciar; la animación original sigue su curso. */
-#welcome .scene:has(.start:disabled)::before,
-#welcome .scene:has(.start:disabled)::after,
-#welcome .scene:has(.start:disabled) .motes::before {
-  opacity: 0 !important; animation: none !important;
-}
-@keyframes portada-fuego {
-  0%,100% { opacity:.35; } 17% { opacity:.58; } 33% { opacity:.43; }
-  54% { opacity:.75; } 72% { opacity:.49; } 86% { opacity:.63; }
-}
-@keyframes portada-vapor {
-  0% { opacity:0; transform:translate(0, 9%) scale(.85); }
-  25% { opacity:.55; } 65% { opacity:.38; }
-  100% { opacity:0; transform:translate(9%, -19%) scale(1.18); }
-}
-@keyframes portada-marco { 0%,100% { opacity:.12; } 45% { opacity:.7; } 65% { opacity:.2; } }
-@keyframes portada-polvo {
-  0%,100% { opacity:.08; transform:translate(0, 5px) scale(.8); }
-  45% { opacity:.75; transform:translate(4px,-9px) scale(1); }
-  75% { opacity:.35; transform:translate(-2px,-15px) scale(.9); }
-}
-@keyframes portada-latido {
-  0%,100% { transform:scale(1); text-shadow:0 0 7px #ffa449,0 0 20px #ec842b; }
-  45% { transform:scale(1.07); text-shadow:0 0 11px #ffc47e,0 0 26px #ec842b; }
-}
-@media(prefers-reduced-motion:reduce) {
-  #welcome .scene::before, #welcome .scene::after, #welcome .motes::before { display:none; }
-}
+/* Vapor suave, encima de la taza. */
+#welcome .scene::after {inset:auto;left:16%;top:38%;width:14%;height:20%;background:radial-gradient(ellipse 21% 24% at 47% 75%,rgba(255,236,207,.46),transparent 100%),radial-gradient(ellipse 22% 25% at 63% 48%,rgba(255,236,207,.33),transparent 100%),radial-gradient(ellipse 30% 22% at 43% 22%,rgba(255,236,207,.22),transparent 100%);filter:blur(2px);animation:coverSteam234 5.5s ease-in-out infinite;transform-origin:50% 100%}
+#welcome .mote {animation:coverSpark234 5s ease-in-out infinite;color:#ffe4a8;text-shadow:0 0 5px #fff1ce,0 0 12px #ffb74b}
+#welcome .motes::before {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 2%,#fff8d8 0,rgba(255,200,91,.62) 3px,transparent 15px),radial-gradient(circle at 5% 7%,#ffe6a6 0,transparent 10px),radial-gradient(circle at 95% 7%,#ffe6a6 0,transparent 10px),radial-gradient(circle at 50% 97%,#fff8d8 0,rgba(255,200,91,.65) 3px,transparent 15px);animation:coverGold234 4s ease-in-out infinite}
+#welcome .heart {animation:coverHeart234 3s ease-in-out infinite}
+#welcome .start {animation:coverButton234 3s ease-in-out infinite}
+#welcome .start::after {animation-duration:3.5s}
+/* Al comenzar, desaparecen las capas sin tocar los tracks originales de JS. */
+#welcome .scene:has(.start:disabled)::before,#welcome .scene:has(.start:disabled)::after {animation:none;opacity:0}
+@keyframes coverFire234 {0%,100%{opacity:.24}18%{opacity:.8}35%{opacity:.38}57%{opacity:1}76%{opacity:.45}88%{opacity:.72}}
+@keyframes coverSteam234 {0%{opacity:0;transform:translateY(12%) scale(.85)}25%{opacity:.8}65%{opacity:.5}100%{opacity:0;transform:translate(12%,-24%) scale(1.2)}}
+@keyframes coverSpark234 {0%,100%{opacity:.12;transform:translate(0,7px) scale(.7)}40%{opacity:1;transform:translate(4px,-7px) scale(1.2)}75%{opacity:.5;transform:translate(-3px,-15px) scale(.9)}}
+@keyframes coverGold234 {0%,100%{opacity:.18}50%{opacity:.95}}
+@keyframes coverHeart234 {0%,100%{transform:scale(1);text-shadow:0 0 7px #ffa449,0 0 20px #ec842b}50%{transform:scale(1.1);text-shadow:0 0 12px #ffdf9f,0 0 26px #ff983a}}
+@keyframes coverButton234 {0%,100%{box-shadow:0 0 16px #ffad3f70,inset 0 0 8px #fff2be}50%{box-shadow:0 0 30px #ffbd64c0,inset 0 0 12px #fff2be}}
+@media(prefers-reduced-motion:reduce){#welcome .scene::before,#welcome .scene::after,#welcome .motes::before{display:none}}
