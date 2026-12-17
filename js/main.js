@@ -1,6 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const music = $("backgroundMusic"), toggle = $("musicToggle");
+const music = $("backgroundMusic");
+$("musicToggle")?.remove();
 const welcome = $("welcome"), opening = $("opening"), experience = $("experience");
 const scene = $("scene"), book = $("book"), start = $("startButton");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -61,10 +62,8 @@ function beginIntro(){
   const tick=()=>{if(!intro)return;syncIntro();if(intro)introTimer=requestAnimationFrame(tick);};
   tick();
 }
-function updateMusic(){toggle.textContent=music.paused?"♫":"Ⅱ";toggle.setAttribute("aria-label",music.paused?"Reproducir música":"Pausar música");}
-async function playMusic(){const token=session;try{await music.play();if(token===session)audioFailed=false;updateMusic();return true;}catch(e){if(token===session)audioFailed=true;console.info("Audio no disponible:",e.message);updateMusic();return false;}}
-music.volume=.5;music.addEventListener("play",updateMusic);music.addEventListener("pause",updateMusic);
-toggle.addEventListener("click",()=>music.paused?playMusic():music.pause());
+async function playMusic(){const token=session;try{await music.play();if(token===session)audioFailed=false;return true;}catch(e){if(token===session)audioFailed=true;console.info("Audio no disponible:",e.message);return false;}}
+music.volume=.5;
 for(let i=0;i<22;i++){const m=document.createElement("span");m.className="mote";m.textContent="✦";m.style.left=`${Math.random()*100}%`;m.style.top=`${Math.random()*100}%`;m.style.animationDelay=`${Math.random()*5}s`;$("motes").append(m);}
 function updateNavigation(){
   $("prev").disabled=intro||turning||current===0;
@@ -200,7 +199,6 @@ start.addEventListener("click",async()=>{
     busy=false;start.disabled=false;
     alert("No se pudo iniciar la música. Comprueba tu conexión y vuelve a presionar Comenzar.");return;
   }
-  toggle.hidden=false;
   const copy=$("coverCopy"), motes=$("motes");
   const zoomTracks=[
     track(scene,[{transform:"scale(1)"},{transform:"scale(2.65)"}],0,2.5,"cubic-bezier(.65,0,.25,1)"),
@@ -253,7 +251,7 @@ function move(n){
   requestAnimationFrame(()=>resetReaderScroll());
 }
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));
-$("home").addEventListener("click",()=>{if(busy||turning)return;$("page").querySelectorAll("video").forEach(v=>v.pause());session++;stopIntro();music.pause();music.currentTime=0;experience.hidden=true;opening.hidden=true;toggle.hidden=true;book.classList.remove("open");scene.classList.remove("zoom");welcome.hidden=false;start.disabled=false;start.focus();});
+$("home").addEventListener("click",()=>{if(busy||turning)return;$("page").querySelectorAll("video").forEach(v=>v.pause());session++;stopIntro();music.pause();music.currentTime=0;experience.hidden=true;opening.hidden=true;book.classList.remove("open");scene.classList.remove("zoom");welcome.hidden=false;start.disabled=false;start.focus();});
 // V2.6: subtítulos independientes del libro.
 // El JSON contiene ejemplos originales, no una traducción de la canción.
 const captions = document.createElement("aside");
@@ -293,4 +291,4 @@ function syncCaptions(){
 function captionFrame(){syncCaptions();requestAnimationFrame(captionFrame);}
 requestAnimationFrame(captionFrame);
 $("home").addEventListener("click",syncCaptions);
-console.log("SorpresaDeNavidad V2.29");
+console.log("SorpresaDeNavidad V2.32");
