@@ -64,7 +64,13 @@ function beginIntro(){
 }
 async function playMusic(){const token=session;try{await music.play();if(token===session)audioFailed=false;return true;}catch(e){if(token===session)audioFailed=true;console.info("Audio no disponible:",e.message);return false;}}
 music.volume=.5;
-for(let i=0;i<22;i++){const m=document.createElement("span");m.className="mote";m.textContent="✦";m.style.left=`${Math.random()*100}%`;m.style.top=`${Math.random()*100}%`;m.style.animationDelay=`${Math.random()*5}s`;$("motes").append(m);}
+for(let i=0;i<30;i++){
+  const m=document.createElement("span");m.className="mote";m.textContent=i%4===0?"✧":"✦";
+  m.style.left=`${3+Math.random()*94}%`;m.style.top=`${3+Math.random()*94}%`;
+  m.style.fontSize=`${5+Math.random()*9}px`;
+  m.style.animationDelay=`${-Math.random()*7}s`;m.style.animationDuration=`${4+Math.random()*4}s`;
+  $("motes").append(m);
+}
 function updateNavigation(){
   $("prev").disabled=intro||turning||current===0;
   $("next").disabled=intro||turning||current===pages.length-1;
