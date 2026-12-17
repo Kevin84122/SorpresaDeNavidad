@@ -207,3 +207,18 @@ html, body { max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
 @keyframes coverHeart234 {0%,100%{transform:scale(1);text-shadow:0 0 7px #ffa449,0 0 20px #ec842b}50%{transform:scale(1.1);text-shadow:0 0 12px #ffdf9f,0 0 26px #ff983a}}
 @keyframes coverButton234 {0%,100%{box-shadow:0 0 16px #ffad3f70,inset 0 0 8px #fff2be}50%{box-shadow:0 0 30px #ffbd64c0,inset 0 0 12px #fff2be}}
 @media(prefers-reduced-motion:reduce){#welcome .scene::before,#welcome .scene::after,#welcome .motes::before{display:none}}
+
+/* V2.35 — mantener la hoja saliente sobre la nueva también en los capítulos con recuerdos.
+   .page.memory-page declaraba position:relative después de .page.sliding-sheet. */
+#experience .reader > .page.sliding-sheet {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+}
+/* Mantener el ajuste de texto de la hoja original en su copia sin IDs. */
+#experience .reader > .page.sliding-sheet p,
+#experience .reader > .page.sliding-sheet h2 {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
