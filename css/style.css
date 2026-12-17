@@ -159,3 +159,9 @@
 @keyframes casualidad-glow{0%,100%{opacity:.65}50%{opacity:1;box-shadow:0 0 15px #e8b45bbb}}
 @media(max-width:600px){.page.casualidad-page{gap:12px}.details-media.casualidad-media{padding:20px 3px 8px;gap:12px}.casualidad-media .memory-video{width:85%;padding:5px}.casualidad-media .memory-gallery{width:36%}.casualidad-media .memory-photo{padding:4px 4px 15px}}
 @media(prefers-reduced-motion:reduce){.casualidad-media .memory-video::after{animation:none}}
+
+/* V2.25: texto uniforme y video único en capítulo VII. */
+.page.casualidad-page .details-media.casualidad-media{width:100%;padding:25px 8px 14px;gap:0;box-sizing:border-box}
+.casualidad-media::after{content:none}
+.casualidad-media .memory-video{width:88%;max-width:390px;margin:0 auto;box-sizing:border-box}
+@media(max-width:600px){.page.casualidad-page .details-media.casualidad-media{padding:20px 6px 10px}.casualidad-media .memory-video{width:88%}}
