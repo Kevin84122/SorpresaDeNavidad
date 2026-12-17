@@ -224,19 +224,25 @@ start.addEventListener("click",async()=>{
   opening.hidden=true;opening.classList.remove("opening-bridge");experience.hidden=false;experience.classList.remove("reader-bridge");cancelTracks(bridgeTracks);
   beginIntro();leaf.focus({preventScroll:true});busy=false;
 });
-// V2.28: volver al comienzo de la hoja únicamente al navegar manualmente.
+// V2.29: reiniciar el desplazamiento antes de cambiar la hoja.
+// Evita que el navegador conserve el anclaje del botón inferior.
+function resetReaderScroll(){
+  const root=document.scrollingElement || document.documentElement;
+  root.scrollTop=0;
+  experience.scrollTop=0;
+  window.scrollTo({top:0,left:0,behavior:"instant"});
+}
 function move(n){
   if(intro||busy||turning||experience.hidden)return;
   const next=current+n;
   if(next<0||next>=pages.length)return;
+  experience.style.overflowAnchor="none";
+  $("page").focus({preventScroll:true});
+  resetReaderScroll();
   changePage(next);
-  const leaf=$("page");
-  leaf.focus({preventScroll:true});
-  // El marco superior y el título quedan visibles incluso en pantallas pequeñas.
-  requestAnimationFrame(()=>{
-    const top=window.scrollY+leaf.getBoundingClientRect().top-16;
-    window.scrollTo({top:Math.max(0,top),behavior:reduced.matches?"instant":"smooth"});
-  });
+  resetReaderScroll();
+  // Esperar el nuevo layout, sin una animación de scroll que pueda cancelarse.
+  requestAnimationFrame(()=>resetReaderScroll());
 }
 $("prev").addEventListener("click",()=>move(-1));$("next").addEventListener("click",()=>move(1));
 $("page").addEventListener("touchstart",e=>{touchX=e.target.closest("video")?null:e.changedTouches[0].clientX;},{passive:true});$("page").addEventListener("touchend",e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;touchX=null;if(Math.abs(dx)>45)move(dx<0?1:-1);},{passive:true});
@@ -281,4 +287,4 @@ function syncCaptions(){
 function captionFrame(){syncCaptions();requestAnimationFrame(captionFrame);}
 requestAnimationFrame(captionFrame);
 $("home").addEventListener("click",syncCaptions);
-console.log("SorpresaDeNavidad V2.23");
+console.log("SorpresaDeNavidad V2.29");
