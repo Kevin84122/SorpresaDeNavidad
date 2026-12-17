@@ -101,8 +101,16 @@ function renderPage(){
   if(p.video){
     const frame=document.createElement("figure");frame.className="memory-video";
     const video=document.createElement("video");
-    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=!p.repetitions;video.controls=true;video.preload="metadata";video.poster=p.poster;video.src=p.video;
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=!p.repetitions;video.controls=false;video.preload="metadata";video.poster=p.poster;video.src=p.video;
     video.setAttribute("aria-label","Nuestro video juntos");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.setAttribute("controlslist", "nodownload nofullscreen noremoteplayback");
+    video.disablePictureInPicture = true;
+    video.disableRemotePlayback = true;
+    video.tabIndex = -1;
+    video.style.pointerEvents = "none";
+    frame.addEventListener("contextmenu", e => e.preventDefault());
     frame.append(video);
     if(p.repetitions){
       let completed=0;
