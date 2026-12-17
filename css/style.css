@@ -165,3 +165,8 @@
 .casualidad-media::after{content:none}
 .casualidad-media .memory-video{width:88%;max-width:390px;margin:0 auto;box-sizing:border-box}
 @media(max-width:600px){.page.casualidad-page .details-media.casualidad-media{padding:20px 6px 10px}.casualidad-media .memory-video{width:88%}}
+
+/* V2.26 — cierre con dos reproducciones y fotograma final. */
+.final-page .memory-video video[hidden]{display:none!important}
+.final-page .final-still{display:block;width:100%;aspect-ratio:9/16;object-fit:contain}
+.final-page #pageText:empty{display:none}
