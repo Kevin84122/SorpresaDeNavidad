@@ -18,7 +18,8 @@ const pages = [
   {"chapter": "CAPÍTULO IV", "title": "PEQUEÑOS DETALLES", "text": "A Veces No Son Los Grandes Momentos Los Que Más Se Quedan En El Corazón, Sino Esos Pequeños Detalles Que Parecen Simples, Pero Terminan Significándolo Todo. Una Mirada Tuya, Una Sonrisa, Tu Forma De Hablarme O Incluso Tu Manera De Estar Conmigo, Son Cosas Que Guardo Más De Lo Que Imaginas.\n\nContigo Entendí Que El Amor También Vive En Lo Más Pequeño: En Una Foto, En Un Video, En Un Instante O En Cualquier Cosa Solo Porque Estás Tú.\n\nMe Enamoran Esos Detalles Tuyos Que Quizás Ni Tú Misma Notas Pero Creeme Que Agradesco Y Valoro Cada Uno De Ellos Rosita.", "photos": [{"src": "assets/images/HOJA4_DETALLES.webp", "alt": "Un recuerdo juntos"}], "video": "assets/videos/Hoja4_Detalles.mp4", "poster": "assets/videos/Hoja4_Detalles.jpg"},
   {"chapter": "CAPÍTULO V", "title": "LUGARES, MOMENTOS Y TÚ", "text": "Podremos Visitar Muchos Lugares, Vivir Muchas Salidas Y Guardar Muchos Recuerdos, Pero Para Mí Ninguno Tendría El Mismo Significado Si No Fuera Contigo.\n\nQuizás Con El Paso De Los Años Olvide Algunas Fechas, El Nombre De Algunos Lugares O Incluso Los Caminos Que Recorrimos, Pero Espero Nunca Olvidar Lo Feliz Que Me Sentía Al Tenerte A Mi Lado.\n\nAún Hay Muchos Lugares Que Quiero Conocer, Atardeceres Que Quiero Contemplar Y Aventuras Que Quiero Vivir. Y Cuando Imagino Cada Uno De Esos Momentos, Siempre Estás Tú En Ellos.\n\nPorque No Importa Qué Tan Hermoso Sea El Lugar O Qué Tan Lejos Estemos De Casa, Para Mí Lo Más Bonito Siempre Será Voltear A Mi Lado Y Encontrarte Ahí, Mi Rosita, Te Amo.", "photos": [{"src": "assets/images/VIAJE_HOJA5.jpeg", "alt": "Un viaje juntos"}, {"src": "assets/images/Hoja5.jpeg", "alt": "Un recuerdo de nuestras salidas"}], "video": "assets/videos/VIDEO_HOJA5.mp4", "poster": "assets/videos/VIDEO_HOJA5.jpg", "layout": "travel"},
   {"chapter": "CAPÍTULO VI", "title": "MIS SUEÑOS A TU LADO", "text": "Tengo Muchos Sueños Por Cumplir, Metas Que Alcanzar Y Cosas Que Quiero Conseguir En Esta Vida, Pero Una De Mis Mayores Ilusiones Es Poder Compartir Cada Una De Ellas Contigo.\n\nSé Que No Todo Ha Sido Perfecto, Que Hemos Tenido Problemas, Momentos Difíciles Y Días En Los Que Parecía Que Todo Se Tambaleaba, Pero Incluso En Medio De Eso, Sigo Teniendo Claro Algo: Te Quiero A Mi Lado.\n\nPorque Más Allá De Todo Lo Que Quiero Lograr, Lo Que Realmente Le Da Sentido A Mis Sueños Es Imaginarte Formando Parte De Ellos, Acompañándome, Creciendo Conmigo Y Construyendo Juntos Todo Eso Que Anhelo.", "photos": [{"src": "assets/images/HOJA6_UNSUEÑOATULÑADO.jpeg", "alt": "Un beso en la frente"}, {"src": "assets/images/HOJA6_UnSueño.jpeg", "alt": "Un abrazo juntos"}], "layout": "dreams"},
-  {"chapter": "CAPÍTULO VII", "title": "MI BONITA CASUALIDAD", "text": "De Todas Las Personas Que Pude Haber Conocido En Esta Vida, De Todos Los Caminos Que Pude Haber Tomado Y De Todos Los Lugares En Los Que Pude Haber Estado, Qué Bonita Fue Haber Coincidido Contigo.\n\nNunca Imaginé Que Aquella Persona Que Conocí Mucho Tiempo Atrás Terminaría Siendo Alguien Tan Importante Para Mí, Alguien Con Quien Compartiría Tantos Momentos, Tantas Risas Y Tantos Sueños.\n\nSi Pudiera Regresar Al Día En Que Te Conocí, Me Gustaría Volver A Vivir Esa Primera Cita, Esos Nervios De No Saber Qué Pasaría, Esos Momentos En Los Que No Dejábamos De Reír Y Esa Bonita Sensación De No Querer Que El Día Terminara.\n\nQué Bonito Haber Coincidido Contigo, Mi Rosita Hermosa.", "video": "assets/videos/HOJA7_VIDEO.mp4", "poster": "assets/videos/HOJA7_VIDEO.jpg", "layout": "casualidad"}
+  {"chapter": "CAPÍTULO VII", "title": "MI BONITA CASUALIDAD", "text": "De Todas Las Personas Que Pude Haber Conocido En Esta Vida, De Todos Los Caminos Que Pude Haber Tomado Y De Todos Los Lugares En Los Que Pude Haber Estado, Qué Bonita Fue Haber Coincidido Contigo.\n\nNunca Imaginé Que Aquella Persona Que Conocí Mucho Tiempo Atrás Terminaría Siendo Alguien Tan Importante Para Mí, Alguien Con Quien Compartiría Tantos Momentos, Tantas Risas Y Tantos Sueños.\n\nSi Pudiera Regresar Al Día En Que Te Conocí, Me Gustaría Volver A Vivir Esa Primera Cita, Esos Nervios De No Saber Qué Pasaría, Esos Momentos En Los Que No Dejábamos De Reír Y Esa Bonita Sensación De No Querer Que El Día Terminara.\n\nQué Bonito Haber Coincidido Contigo, Mi Rosita Hermosa.", "video": "assets/videos/HOJA7_VIDEO.mp4", "poster": "assets/videos/HOJA7_VIDEO.jpg", "layout": "casualidad"},
+  {"chapter": "CAPÍTULO VIII", "title": "NUESTRA HISTORIA CONTINÚA", "text": "Sabes Que Nunca He Sido Muy Bueno Haciendo Manualidades, Creo Que Soy Un Poco Mejor Haciendo Este Tipo De Cosas, Jajaja. Aunque Para Mí Esto También Cuenta Como Una Manualidad, Porque La Hice Con Mis Propias Manos, O Bueno, Mejor Dicho, Con Mis Dedos.\n\nCada Una De Estas Páginas, Cada Fotografía, Cada Palabra Y Cada Pequeño Detalle Los Hice Pensando En Ti. Quizás No Sea El Regalo Más Bonito Del Mundo, Pero Espero Que Puedas Ver En Él Un Poquito De Todo Lo Que Siento Por Ti.\n\nQuiero Que Sepas Que, Sin Importar Lo Que Pase Entre Nosotros, Si Algún Día Estás Triste, Si Tenemos Algún Problema O Simplemente Hay Días En Los Que No Logramos Entendernos, Quiero Que Regreses Aquí Y Recuerdes Lo Mucho Que Te Amo Y Todas Las Razones Por Las Que Me Enamoré De Ti.\n\nDeseo De Todo Corazón Que Nuestra Historia Tenga Muchas Más Páginas Por Escribir, Pero Si Algún Día La Vida Decide Llevarnos Por Caminos Diferentes, Quiero Que En Este Pequeñito Rincón De Internet Quede Plasmado Para Siempre El Inmenso Amor Que Alguna Vez Sentí Por Ti, Lo Feliz Que Me Hiciste Y Lo Mucho Que Significaste En Mi Vida.\n\nDe Entre Todas Las Cosas Que He Creado, Esta Sin Duda Es Una De Mis Favoritas, Porque No La Hice Para Demostrar Lo Que Sé Hacer, Sino Para Intentar Demostrarte Lo Que Haría Por Ti. Te Amo.\n\nGracias Por Ser Parte De Mi Vida, Por Todos Los Recuerdos Que Tenemos Y Espero Que Siempre Puedas Sonreír De La Manera En Que Lo Hiciste Conmigo.\n\nTe Amo Muchísimo, Mi Rosita Hermosa.\n\nCon Mucho Amor,\nTu Kevin. ♡", "video": "assets/videos/VIDEOFINAL_HOJA8.mp4", "poster": "assets/videos/VIDEOFINAL_HOJA8_INICIO.jpg", "finalFrame": "assets/videos/VIDEOFINAL_HOJA8_FINAL.jpg", "layout": "final", "repetitions": 2}
 ];
 // Precargar las fotos para la llegada de la tercera hoja.
 const photoPreloads = pages.flatMap(p => p.photos || []).map(photo => {
@@ -80,7 +81,8 @@ function renderPage(){
   leaf.classList.toggle("details-page", Boolean(p.video && p.photos?.length));
   leaf.classList.toggle("travel-page", p.layout === "travel");
   leaf.classList.toggle("dreams-page", p.layout === "dreams");
-  leaf.classList.toggle("casualidad-page", p.layout === "casualidad");
+  leaf.classList.toggle("casualidad-page", p.layout === "casualidad" || p.layout === "final");
+  leaf.classList.toggle("final-page", p.layout === "final");
   leaf.querySelectorAll("video").forEach(v=>{v.pause();v.removeAttribute("src");v.load();});
   leaf.querySelectorAll(".details-media,.memory-gallery,.memory-dedication,.memory-video").forEach(node=>node.remove());
   if(p.photos?.length){
@@ -99,9 +101,34 @@ function renderPage(){
   if(p.video){
     const frame=document.createElement("figure");frame.className="memory-video";
     const video=document.createElement("video");
-    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.controls=true;video.preload="metadata";video.poster=p.poster;video.src=p.video;
+    video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=!p.repetitions;video.controls=true;video.preload="metadata";video.poster=p.poster;video.src=p.video;
     video.setAttribute("aria-label","Nuestro video juntos");
     frame.append(video);
+    if(p.repetitions){
+      let completed=0;
+      const still=new Image();
+      still.src=p.finalFrame;
+      still.alt="Último fotograma de nuestro video";
+      still.className="video-poster final-still";
+      video.addEventListener("ended",()=>{
+        if(!video.isConnected || pages[current]!==p) return;
+        completed++;
+        if(completed<p.repetitions){
+          video.currentTime=0;
+          video.play().catch(()=>{});
+        }else{
+          video.pause();
+          const freeze=()=>{
+            if(!video.isConnected || pages[current]!==p || !still.naturalWidth) return;
+            video.poster=p.finalFrame;
+            video.hidden=true;
+            frame.append(still);
+          };
+          if(still.complete) freeze();
+          else still.addEventListener("load",freeze,{once:true});
+        }
+      });
+    }
     if(p.photos?.length){
       const gallery=leaf.querySelector(".memory-gallery");
       const media=document.createElement("div");media.className="details-media";
@@ -109,9 +136,9 @@ function renderPage(){
       if(p.layout === "travel"){media.classList.add("travel-media");media.append(...Array.from(gallery.children),frame);gallery.remove();}
       else if(p.layout === "casualidad"){media.classList.add("casualidad-media");media.append(frame,gallery);}
       else media.append(frame,gallery);
-    }else if(p.layout === "casualidad"){const media=document.createElement("div");media.className="details-media casualidad-media";media.append(frame);leaf.insertBefore(media,$("pageText"));}else{leaf.insertBefore(frame,$("pageText"));}
+    }else if(p.layout === "casualidad" || p.layout === "final"){const media=document.createElement("div");media.className="details-media casualidad-media";media.append(frame);leaf.insertBefore(media,$("pageText"));}else{leaf.insertBefore(frame,$("pageText"));}
     if(p.dedication){const d=document.createElement("div");d.className="memory-dedication";d.textContent=p.dedication;leaf.insertBefore(d,leaf.querySelector(".page-heart"));}
-    if(!reduced.matches && !experience.hidden) video.play().catch(()=>{});
+    if((p.repetitions || !reduced.matches) && !experience.hidden) video.play().catch(()=>{});
   }
   $("pageCount").textContent=`${current+1} / ${pages.length}`;
   updateNavigation();
